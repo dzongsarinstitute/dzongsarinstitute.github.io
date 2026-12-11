@@ -1,0 +1,6 @@
+{{- /* The Institute's aim under the lamp (text in data/institute.yaml). */ -}}
+{{- $a := hugo.Data.institute.aim -}}
+<section class="li-lamp li-aim {{ .cls }}" data-lamp aria-label="{{ T "our_aim" }}">{{ if .cls }}<span class="li-sheet-edge" aria-hidden="true"></span>{{ end }}<div class="wrap">
+<p class="li-mono li-label">{{ partial "label.html" (dict "text" (T "our_aim") "tib" $a.tibetan "first" "text") }}</p>
+<p class="li-statement"><span class="li-aim-lead">{{ partial "tr.html" $a.lead }}</span> <span class="li-aim-rest">{{ partial "tr.html" $a.rest }}</span></p>
+</div></section>

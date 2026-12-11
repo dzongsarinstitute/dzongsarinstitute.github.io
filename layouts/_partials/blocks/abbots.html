@@ -1,0 +1,13 @@
+{{- /* One lineage, two branches: a numbered roll for the trunk, a date where it forks, then the branches side by side.
+       trunk: {label, abbots}, fork: {year, text}, branches: [{label, abbots}], note. Each abbot: {n, name, tibetan}. */ -}}
+{{- $bo := eq site.Language.Lang "bo" -}}
+<section class="li-paper li-abbots {{ .cls }}"><div class="wrap">
+<div class="li-trunk"><p class="li-mono li-label">{{ .b.trunk.label }}</p>{{ partial "inline/roll.html" (dict "items" .b.trunk.abbots "class" " li-roll-2" "bo" $bo) }}</div>
+<div class="li-fork">{{ partial "date.html" .b.fork.year }}<span>{{ .b.fork.text }}</span></div>
+<div class="li-branches">{{ range .b.branches }}
+<div><p class="li-mono li-label">{{ .label }}</p>{{ partial "inline/roll.html" (dict "items" .abbots "class" "" "bo" $bo) }}</div>{{ end }}
+</div>
+{{- with .b.note }}
+<p class="note">{{ . }}</p>{{ end }}
+</div></section>
+{{- define "_partials/inline/roll.html" }}<ol class="li-roll{{ .class }}">{{ range .items }}<li><span class="li-mono">{{ .n }}</span><b>{{ .name }}</b>{{ if not $.bo }}<span class="tib">{{ .tibetan }}</span>{{ end }}</li>{{ end }}</ol>{{ end }}

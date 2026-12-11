@@ -1,0 +1,94 @@
+# Words of the interface (menus, buttons, labels) in English. Page text lives in content/, not here.
+# Other languages: i18n/bo.yaml, i18n/zh.yaml, with the same keys. A missing key falls back to English.
+
+# Header, menu, search
+skip: Skip to content
+brand_home: Dzongsar Institute, home
+nav_main: Main
+language: Language
+lang_available: Available
+lang_missing: In preparation
+search: Search
+search_label: Search the Institute
+search_placeholder: Madhyamaka, abbots, PhD, Sanskrit…
+search_try: "Try:"
+search_none: Nothing found for “{q}”.
+menu: Menu
+close: Close
+menu_institute: The Institute
+menu_study: Study
+menu_research: Research
+menu_explore: Explore
+menu_research_news: Research and news
+
+# Footer and contact
+contact_to_come: Phone, email and office hours will be added by the office.
+contact_page: Contact page
+address: Address
+phone: Phone
+email: Email
+hours: Office hours
+open_in_maps: Open in Maps
+
+# Page parts
+home: Home
+breadcrumb: Breadcrumb
+introduction: Introduction
+chapters: Chapters
+contents: Contents
+chapter: Chapter {{ .n }}
+our_aim: Our aim
+our_prayer: Our prayer
+prayer_aria: The Institute’s prayer
+at_a_glance: At a glance
+read_more: Read more
+next: "Next:"
+all_in: All {{ .title }}
+photo_prev: Previous photograph
+photo_next: Next photograph
+slide_n_of: "{{ .n }} of {{ .total }}"
+subject_texts:
+  one: "{n} text"
+  other: "{n} texts"
+
+# Dates (Go layout: 2 = day, January = month, 2006 = year)
+date_format_day: 2 January 2006
+date_format_month: January 2006
+
+# Lists and filters
+filter_year: Year
+filter_cat: Type
+filter_lang: Language
+filter_type: Format
+filter_all: All
+filter_count_all: All {n} {noun}
+filter_count_some: Showing {x} of {n} {noun}
+filter_empty: No {{ .noun }} match these filters.
+filter_show_all: Show all
+noun_posts: posts
+noun_articles: articles
+noun_items: items
+type_article: Article
+
+# PDF
+read_or_download: Read or download
+pdf_download: Download PDF
+pdf_prev: Previous page
+pdf_next: Next page
+pdf_loading: Loading…
+pdf_page: Page {n} of {total}
+pdf_pages:
+  one: "{{ . }} page"
+  other: "{{ . }} pages"
+pdf_no_viewer: The viewer could not load here. Use Download.
+pdf_fail: The PDF could not be shown here. Use Download.
+pdf_page_fail: This page could not be shown. Use Download.
+
+# 404
+not_found_title: Page not found
+not_found_text: This page has moved or does not exist.
+
+# Notes on pages that are not (fully) translated by a person yet
+auto_note_full: This page was translated automatically and has not yet been reviewed.
+auto_note_partial: The text of this page is the Institute’s own; some headings and captions were translated automatically and have not yet been reviewed.
+untranslated_home: This page has not been translated yet and is shown in English.

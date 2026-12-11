@@ -1,0 +1,19 @@
+{{- /* Every page except the homepage: the opening, then the page's blocks (front matter `blocks:`).
+       The first block rises over the opening like a sheet of paper.
+       Without `blocks`, the page shows its PDF (if `pdf:` is set) and then its text. */ -}}
+{{ define "main" }}
+{{- $blocks := .Params.blocks -}}
+{{- if not $blocks -}}
+  {{- $blocks = slice -}}
+  {{- with .Params.pdf }}{{ $blocks = $blocks | append (dict "type" "pdf") }}{{ end -}}
+  {{- if or .Content (not $blocks) }}{{ $blocks = $blocks | append (dict "type" "body") }}{{ end -}}
+{{- end -}}
+{{- $scene := eq .Params.opening "scene" -}}
+<div class="li-stage">
+{{ partial "opening.html" (dict "page" . "hold" (not $scene)) }}
+{{ partial "block.html" (dict "page" . "block" (index $blocks 0) "cls" "li-sheet" "index" 0) }}
+</div>
+{{- range $i, $b := after 1 $blocks }}
+{{ partial "block.html" (dict "page" $ "block" $b "cls" "" "index" (add $i 1)) }}
+{{- end }}
+{{ end }}

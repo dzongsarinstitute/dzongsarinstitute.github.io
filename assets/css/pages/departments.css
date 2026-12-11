@@ -1,0 +1,38 @@
+/* Departments */
+.chapters3 {
+  display:flex;
+  flex-direction:column;
+  gap:clamp(56px,7vw,96px);
+}
+.chapter3 {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);
+  gap:28px 64px;
+  align-items:center;
+  scroll-margin-top:110px;
+}
+.chapter3.flip > .pic,
+.chapter3.flip > .ch-empty {
+  order:-1;
+}
+.ch-txt {
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.ch-n {
+  font-size:clamp(40px,4vw,56px);
+  color:var(--coral-ink);
+  line-height:1;
+}
+.ch-bo {
+  color:var(--ink-2);
+  font-size:18px;
+}
+.ch-txt p { font-size:17px; }
+@media (max-width:860px) {
+  .chapter3 { grid-template-columns:1fr; }
+  .chapter3.flip > .pic { order:0; }
+}
+.ch-empty .soon { height:100%; }
+.ch-n { display:none; }

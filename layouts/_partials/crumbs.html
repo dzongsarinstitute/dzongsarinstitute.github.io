@@ -1,0 +1,10 @@
+{{- /* Home / group (from the menu) / this page — or Home / parent section, for news posts and articles. */ -}}
+{{- $p := . -}}
+<nav class="li-crumbs li-mono" aria-label="{{ T "breadcrumb" }}"><a href="{{ site.Home.RelPermalink }}">{{ T "home" }}</a>
+{{- if and $p.IsPage (ne $p.Parent.Kind "home") -}}
+<span aria-hidden="true">/</span><a href="{{ $p.Parent.RelPermalink }}">{{ $p.Parent.Title }}</a>
+{{- else -}}
+  {{- range site.Menus.main -}}{{- $g := . -}}{{- range .Children -}}{{- if $p.IsMenuCurrent "main" . -}}<span aria-hidden="true">/</span><span>{{ partial "group-name.html" $g }}</span>{{- end -}}{{- end -}}{{- end -}}
+<span aria-hidden="true">/</span><span>{{ $p.Title }}</span>
+{{- end -}}
+</nav>

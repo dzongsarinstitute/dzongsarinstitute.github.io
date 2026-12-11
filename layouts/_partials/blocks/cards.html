@@ -1,0 +1,7 @@
+{{- /* A grid of short cards. items: [{title, text, link: {href, text}}], soon (optional "to come" sentence) */ -}}
+<section class="band paper-bg li-paper {{ .cls }}"><div class="wrap"><div class="adm3">
+{{- range .b.items }}<div class="block"><h3>{{ .title }}</h3><p class="muted">{{ .text }}</p>{{ with .link }}<p class="mt-xs">{{ partial "arrow.html" . }}</p>{{ end }}</div>{{ end -}}
+</div>
+{{- with .b.soon }}
+<div class="mt-l">{{ partial "soon.html" . }}</div>{{ end }}
+</div></section>

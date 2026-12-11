@@ -1,0 +1,9 @@
+{{- /* Overlapping photographs with captions; arrows, keys or swipe. tibetan, title, photos: [{src, caption, pos}] */ -}}
+{{- $n := len .b.photos -}}
+<section class="car-sec{{ if modBool .index 2 | not }} car-alt{{ end }} {{ .cls }}" aria-label="{{ .b.title }}"><div class="wrap">
+<div class="car-head"><div><p class="label"><span class="tib">{{ .b.tibetan }}</span></p><h2 class="h-l">{{ .b.title }}</h2></div>
+<div class="car-ctl"><button type="button" class="car-btn car-prev" aria-label="{{ T "photo_prev" }}">{{ partial "icons/prev.html" }}</button><span class="car-n" aria-hidden="true"><b>01</b> / {{ printf "%02d" $n }}</span><button type="button" class="car-btn car-next" aria-label="{{ T "photo_next" }}">{{ partial "icons/next.html" }}</button></div></div>
+<div class="car" data-car role="region" aria-roledescription="carousel" aria-label="{{ .b.title }}" tabindex="0"><ul class="car-track">
+{{- range $j, $ph := .b.photos }}<li class="car-slide" data-i="{{ $j }}" aria-roledescription="slide" aria-label="{{ T "slide_n_of" (dict "n" (add $j 1) "total" $n) }}"><figure>{{ partial "img.html" (dict "src" .src "alt" .caption "pos" .pos "page" $.page) }}<figcaption>{{ .caption }}</figcaption></figure></li>{{ end -}}
+</ul></div>
+<p class="car-cap" aria-live="polite">{{ (index .b.photos 0).caption }}</p></div></section>

@@ -1,0 +1,3 @@
+{{- /* A date in the margin. A plain year (1917 or ༡༩༡༧) is circled in ink when reached; anything else is bold. */ -}}
+{{- $t := print . -}}
+{{- if findRE `^[0-9༠-༩]{4}$` $t -}}<b class="li-date" data-date>{{ $t }}{{ partial "icons/ink-loop.html" }}</b>{{- else -}}<b>{{ $t }}</b>{{- end -}}

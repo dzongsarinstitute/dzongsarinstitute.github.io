@@ -1,0 +1,8 @@
+{{- /* A section heading: small label (Tibetan first), title, optional introduction and link.
+       dict: label, tibetan, title, lead, link (dict href text), page. */ -}}
+<div class="li-sechead">
+{{- if or .label .tibetan }}<p class="li-mono li-label">{{ partial "label.html" (dict "text" .label "tib" .tibetan) }}</p>{{ end -}}
+<h2 class="li-h2">{{ .title | .page.RenderString }}</h2>
+{{- with .lead }}<p class="li-intro">{{ . | $.page.RenderString }}</p>{{ end -}}
+{{- with .link }}{{ partial "arrow.html" . }}{{ end -}}
+</div>

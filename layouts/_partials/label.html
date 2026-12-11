@@ -1,0 +1,5 @@
+{{- /* A small label with its Tibetan form. dict: text, tib, first ("tib" or "text").
+       On Tibetan pages only one form is shown. */ -}}
+{{- if eq site.Language.Lang "bo" -}}{{ .text | default .tib }}
+{{- else if eq .first "text" -}}{{ .text }}{{ with .tib }} · <span class="tib">{{ . }}</span>{{ end }}
+{{- else -}}{{ with .tib }}<span class="tib">{{ . }}</span>{{ if $.text }} {{ end }}{{ end }}{{ .text }}{{- end -}}

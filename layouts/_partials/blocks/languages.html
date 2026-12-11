@@ -1,0 +1,7 @@
+{{- /* Large script samples. items: [{script, name}], lead, note */ -}}
+<section class="band paper-bg li-paper {{ .cls }}"><div class="wrap"><div class="langs3">{{ range .b.items }}<div class="lang3"><span class="script">{{ .script }}</span><h3>{{ .name }}</h3></div>{{ end }}</div>
+{{- with .b.lead }}
+<p class="lead mt-l">{{ . }}</p>{{ end }}
+{{- with .b.note }}
+<p class="note mt-m">{{ . }}</p>{{ end }}
+</div></section>

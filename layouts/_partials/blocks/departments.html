@@ -1,0 +1,7 @@
+{{- /* Departments as alternating chapters of text and photograph.
+       items: [{id, tibetan, title, text, photo: {src, alt}, photo_note (shown when there is no photo yet)}] */ -}}
+<section class="band paper-bg li-paper {{ .cls }}"><div class="wrap chapters3">
+{{- range $i, $d := .b.items }}<article class="chapter3{{ if modBool $i 2 | not }} flip{{ end }}" id="{{ .id }}"><div class="ch-txt"><span class="ch-n tib">{{ partial "tibnum.html" (add $i 1) }}</span><span class="tib ch-bo">{{ .tibetan }}</span><h2 class="h-m">{{ .title }}</h2><p>{{ .text }}</p></div>
+{{- with .photo }}{{ partial "win.html" (dict "src" .src "alt" .alt "pos" .pos "page" $.page) }}{{ else }}<div class="ch-empty">{{ partial "soon.html" $d.photo_note }}</div>{{ end }}</article>
+{{- end -}}
+</div></section>

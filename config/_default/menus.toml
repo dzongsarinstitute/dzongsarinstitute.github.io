@@ -1,0 +1,255 @@
+# Navigation, shared by every language.
+# Labels come from each page's own `linkTitle` (or `title`) and `tagline`, so a translated page
+# shows up translated here automatically. Group names are translated in i18n/<lang>.yaml (menu_<identifier>).
+# A page that is not translated yet links to its English version.
+#
+# Every entry needs an identifier (unique within its menu); for a page it is simply the page's path.
+#
+# main   = header dropdowns and the full-screen menu
+#          params.image = the photo shown in the full-screen menu (a name from assets/images)
+#          params.desktop = false hides an entry from the header bar (it stays in the full-screen menu)
+# footer = the footer columns
+
+[[main]]
+  identifier = "institute"
+  name = "The Institute"
+  weight = 1
+
+[[main]]
+  identifier = "about"
+  parent = "institute"
+  pageRef = "/about"
+  weight = 1
+  params = { image = "campus-temple" }
+
+[[main]]
+  identifier = "history"
+  parent = "institute"
+  pageRef = "/history"
+  weight = 2
+  params = { image = "tibet-dzongsar" }
+
+[[main]]
+  identifier = "khyentse-lineage"
+  parent = "institute"
+  pageRef = "/khyentse-lineage"
+  weight = 3
+  params = { image = "khyentse-rinpoche" }
+
+[[main]]
+  identifier = "khenchen-kunga-wangchuk"
+  parent = "institute"
+  pageRef = "/khenchen-kunga-wangchuk"
+  weight = 4
+  params = { image = "khenchen-standing" }
+
+[[main]]
+  identifier = "abbots"
+  parent = "institute"
+  pageRef = "/abbots"
+  weight = 5
+  params = { image = "khenpos-2025" }
+
+[[main]]
+  identifier = "departments"
+  parent = "institute"
+  pageRef = "/departments"
+  weight = 6
+  params = { image = "library" }
+
+[[main]]
+  identifier = "study"
+  name = "Study"
+  weight = 2
+
+[[main]]
+  identifier = "shedra"
+  parent = "study"
+  pageRef = "/shedra"
+  weight = 1
+  params = { image = "debate" }
+
+[[main]]
+  identifier = "tibetan-studies"
+  parent = "study"
+  pageRef = "/tibetan-studies"
+  weight = 2
+  params = { image = "tibetan-studies" }
+
+[[main]]
+  identifier = "languages"
+  parent = "study"
+  pageRef = "/languages"
+  weight = 3
+  params = { image = "class-1" }
+
+[[main]]
+  identifier = "kanishka-school"
+  parent = "study"
+  pageRef = "/kanishka-school"
+  weight = 4
+  params = { image = "kanishka-school" }
+
+[[main]]
+  identifier = "admissions"
+  parent = "study"
+  pageRef = "/admissions"
+  weight = 5
+  params = { image = "assembly-line" }
+
+[[main]]
+  identifier = "research"
+  name = "Research"
+  weight = 3
+
+[[main]]
+  identifier = "research"
+  parent = "research"
+  pageRef = "/research"
+  weight = 1
+  params = { image = "research" }
+
+[[main]]
+  identifier = "publications"
+  parent = "research"
+  pageRef = "/publications"
+  weight = 2
+  params = { image = "class-3" }
+
+[[main]]
+  identifier = "articles"
+  parent = "research"
+  pageRef = "/articles"
+  weight = 3
+  params = { image = "grand-seminar" }
+
+[[main]]
+  identifier = "life"
+  pageRef = "/life"
+  weight = 4
+  params = { image = "scene" }
+
+[[main]]
+  identifier = "news"
+  pageRef = "/news"
+  weight = 5
+  params = { image = "grand-seminar-2" }
+
+[[main]]
+  identifier = "contact"
+  pageRef = "/contact"
+  weight = 6
+  params = { image = "roofs-mountains", desktop = false }
+
+# ---------------------------------------------------------------- footer
+
+[[footer]]
+  identifier = "institute"
+  name = "The Institute"
+  weight = 1
+
+[[footer]]
+  identifier = "about"
+  parent = "institute"
+  pageRef = "/about"
+  weight = 1
+
+[[footer]]
+  identifier = "history"
+  parent = "institute"
+  pageRef = "/history"
+  weight = 2
+
+[[footer]]
+  identifier = "khyentse-lineage"
+  parent = "institute"
+  pageRef = "/khyentse-lineage"
+  weight = 3
+
+[[footer]]
+  identifier = "khenchen-kunga-wangchuk"
+  parent = "institute"
+  pageRef = "/khenchen-kunga-wangchuk"
+  weight = 4
+
+[[footer]]
+  identifier = "abbots"
+  parent = "institute"
+  pageRef = "/abbots"
+  weight = 5
+
+[[footer]]
+  identifier = "departments"
+  parent = "institute"
+  pageRef = "/departments"
+  weight = 6
+
+[[footer]]
+  identifier = "study"
+  name = "Study"
+  weight = 2
+
+[[footer]]
+  identifier = "shedra"
+  parent = "study"
+  pageRef = "/shedra"
+  weight = 1
+
+[[footer]]
+  identifier = "tibetan-studies"
+  parent = "study"
+  pageRef = "/tibetan-studies"
+  weight = 2
+
+[[footer]]
+  identifier = "languages"
+  parent = "study"
+  pageRef = "/languages"
+  weight = 3
+
+[[footer]]
+  identifier = "kanishka-school"
+  parent = "study"
+  pageRef = "/kanishka-school"
+  weight = 4
+
+[[footer]]
+  identifier = "admissions"
+  parent = "study"
+  pageRef = "/admissions"
+  weight = 5
+
+[[footer]]
+  identifier = "research-news"
+  name = "Research and news"
+  weight = 3
+
+[[footer]]
+  identifier = "research"
+  parent = "research-news"
+  pageRef = "/research"
+  weight = 1
+
+[[footer]]
+  identifier = "publications"
+  parent = "research-news"
+  pageRef = "/publications"
+  weight = 2
+
+[[footer]]
+  identifier = "articles"
+  parent = "research-news"
+  pageRef = "/articles"
+  weight = 3
+
+[[footer]]
+  identifier = "life"
+  parent = "research-news"
+  pageRef = "/life"
+  weight = 4
+
+[[footer]]
+  identifier = "news"
+  parent = "research-news"
+  pageRef = "/news"
+  weight = 5

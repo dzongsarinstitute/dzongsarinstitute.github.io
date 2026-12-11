@@ -1,0 +1,2 @@
+{{- /* Two boxed columns of short headed paragraphs. columns: [{label, items: [{title, text}]}] */ -}}
+<section class="band li-paper {{ .cls }}"><div class="wrap kinner">{{ range .b.columns }}<div class="block"><p class="label">{{ .label }}</p>{{ range .items }}<h3>{{ .title }}</h3><p>{{ .text }}</p>{{ end }}</div>{{ end }}</div></section>

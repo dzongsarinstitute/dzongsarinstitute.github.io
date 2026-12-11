@@ -1,0 +1,13 @@
+{{- /* The page's own text (the Markdown below the front matter). On news posts and articles it is headed
+       by the type and date, and followed by a link to the next one. */ -}}
+{{- $p := .page -}}
+{{- $post := and $p.IsPage (ne $p.Parent.Kind "home") -}}
+<section class="band paper-bg li-paper {{ .cls }}"><div class="wrap narrow">
+{{- if $post }}<p class="li-mono li-label">{{ with $p.Params.category }}{{ . }} · {{ end }}{{ partial "date-display.html" $p }}</p>{{ end }}
+<div class="prose">{{ $p.Content }}</div>
+{{- if $post }}
+  {{- $next := false }}{{ $seen := false }}
+  {{- range $p.CurrentSection.RegularPages }}{{ if and $seen (not $next) }}{{ $next = . }}{{ end }}{{ if eq .RelPermalink $p.RelPermalink }}{{ $seen = true }}{{ end }}{{ end }}
+<p class="mt-l">{{ with $next }}{{ partial "arrow.html" (dict "url" .RelPermalink "text" (printf "%s %s" (T "next") .Title)) }}{{ else }}{{ partial "arrow.html" (dict "url" $p.Parent.RelPermalink "text" (T "all_in" (dict "title" (lower $p.Parent.Title)))) }}{{ end }}</p>
+{{- end }}
+</div></section>

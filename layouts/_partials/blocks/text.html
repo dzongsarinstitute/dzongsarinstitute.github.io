@@ -1,0 +1,5 @@
+{{- /* A heading and paragraphs (Markdown), with optional photographs below. id, title, text, photos */ -}}
+<section class="band paper-bg li-paper {{ .cls }}"><div class="wrap narrow"><div class="prose">{{ with .b.title }}<h2{{ with $.b.id }} id="{{ . }}"{{ end }} class="mt-0">{{ . }}</h2>{{ end }}{{ .b.text | .page.RenderString (dict "display" "block") }}</div>
+{{- with .b.photos }}
+<div class="gallery3 mt-l">{{ range . }}{{ partial "win.html" (dict "src" .src "alt" .alt "pos" .pos "page" $.page) }}{{ end }}</div>{{ end }}
+</div></section>

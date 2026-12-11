@@ -1,0 +1,5 @@
+{{- /* A text link with an arrow. dict: href (a page path like "/admissions" or a full URL), text, page. */ -}}
+{{- $href := .href -}}
+{{- if hasPrefix $href "/" -}}{{- $href = partial "page-url.html" $href -}}{{- end -}}
+<a class="arrow" href="{{ $href }}">{{ .text }} {{ partial "icons/arrow.html" }}</a>
+{{- /**/ -}}

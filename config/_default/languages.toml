@@ -1,0 +1,44 @@
+# One block per language. To add a language: add a block here, add i18n/<code>.yaml,
+# then add index.<code>.md files next to the English ones.
+[en]
+  label = "English"
+  locale = "en-GB"
+  weight = 1
+  title = "Dzongsar Institute"
+
+[bo]
+  label = "བོད་ཡིག"
+  locale = "bo"
+  weight = 2
+  title = "རྫོང་སར་བཤད་གྲྭ།"
+
+[zh]
+  label = "中文"
+  locale = "zh-Hant"
+  weight = 3
+  title = "宗薩佛學院"
+  [zh.params]
+    name = "宗薩欽哲確吉羅卓佛學院"
+
+# Search suggestions in Tibetan and Chinese (pages not yet translated open in English)
+[[bo.params.searchHints]]
+  text = "ལོ་རྒྱུས།"
+  page = "/history"
+[[bo.params.searchHints]]
+  text = "མཁན་རབས།"
+  page = "/abbots"
+[[bo.params.searchHints]]
+  text = "དབུ་མ།"
+  page = "/shedra"
+  anchor = "madhyamaka"
+
+[[zh.params.searchHints]]
+  text = "歷史"
+  page = "/history"
+[[zh.params.searchHints]]
+  text = "校長"
+  page = "/abbots"
+[[zh.params.searchHints]]
+  text = "中觀"
+  page = "/shedra"
+  anchor = "madhyamaka"

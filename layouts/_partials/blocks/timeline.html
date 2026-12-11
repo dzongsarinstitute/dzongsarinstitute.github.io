@@ -1,0 +1,6 @@
+{{- /* Years down an ink line that is drawn as the page is read. label, title, items: [{year, title, text}] */ -}}
+{{- $id := printf "%s-h" (anchorize .b.title) -}}
+<section class="li-paper li-grew {{ .cls }}" aria-labelledby="{{ $id }}"><div class="wrap">
+<p class="li-mono li-label">{{ .b.label }}</p><h2 class="li-h2" id="{{ $id }}">{{ .b.title }}</h2>
+<div class="li-inkwrap" data-inkline><span class="li-rail" aria-hidden="true"><span class="li-fill"></span></span><ol class="li-inkline">{{ range .b.items }}<li>{{ partial "date.html" .year }}<div><h3>{{ .title }}</h3><p>{{ .text }}</p></div></li>{{ end }}</ol></div>
+</div></section>

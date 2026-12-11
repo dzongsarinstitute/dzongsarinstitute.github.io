@@ -1,0 +1,7 @@
+{{- /* Renders one block: layouts/_partials/blocks/<type>.html. dict: page, block, cls (extra class for the section). */ -}}
+{{- $type := .block.type | default "body" -}}
+{{- $tpl := printf "blocks/%s.html" $type -}}
+{{- if not (templates.Exists (printf "_partials/%s" $tpl)) -}}
+  {{- errorf "Unknown block type %q in content/%s. The block types are listed in docs/style-guide.md." $type .page.File.Path -}}
+{{- end -}}
+{{- partial $tpl (dict "page" .page "b" .block "cls" .cls "index" .index) -}}

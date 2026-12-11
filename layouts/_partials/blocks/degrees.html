@@ -1,0 +1,8 @@
+{{- /* Degrees as lit cards under the lamp. label, title, items: [{name, tibetan, text, new}], link: {href, text} */ -}}
+{{- $id := printf "%s-h" (anchorize .b.title) -}}
+<section class="li-lamp li-degrees {{ .cls }}" data-lamp aria-labelledby="{{ $id }}">{{ if .cls }}<span class="li-sheet-edge" aria-hidden="true"></span>{{ end }}<div class="wrap">
+<p class="li-mono li-label">{{ .b.label }}</p><h2 class="li-h2" id="{{ $id }}">{{ .b.title }}</h2>
+<ol class="li-deglist">{{ range .b.items }}<li class="li-card li-degree{{ if .new }} new{{ end }}"><b class="li-deg-n">{{ .name }}</b><span class="tib">{{ .tibetan }}</span><p>{{ .text }}</p></li>{{ end }}</ol>
+{{- with .b.link }}
+<a class="li-go" href="{{ partial "page-url.html" .href }}">{{ .text }} {{ partial "icons/arrow.html" }}</a>{{ end }}
+</div></section>

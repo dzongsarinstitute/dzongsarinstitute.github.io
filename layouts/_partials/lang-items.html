@@ -1,0 +1,16 @@
+{{- /* One line per language: the current one, a link to this page's translation, or (if there is none yet)
+       a link to that language's home page marked "in preparation". */ -}}
+{{- $page := . -}}
+{{- range hugo.Sites }}
+  {{- $l := .Language }}
+  {{- $label := cond (eq $l.Lang "bo") (printf "<span class=\"tib\">%s</span>" $l.Label) $l.Label | safeHTML }}
+  {{- if eq $l.Lang site.Language.Lang }}
+<li><span class="lang-item" aria-current="true">{{ $label }} <small>{{ T "lang_available" }}</small></span></li>
+  {{- else }}
+    {{- with where $page.Translations "Language.Lang" $l.Lang }}{{ with index . 0 }}
+<li><a class="lang-item" href="{{ .RelPermalink }}" hreflang="{{ $l.Locale }}" lang="{{ $l.Locale }}">{{ $label }} <small>{{ T "lang_available" }}</small></a></li>
+    {{- end }}{{ else }}
+<li><a class="lang-item off" href="{{ .Home.RelPermalink }}" hreflang="{{ $l.Locale }}" lang="{{ $l.Locale }}">{{ $label }} <small>{{ T "lang_missing" }}</small></a></li>
+    {{- end }}
+  {{- end }}
+{{- end }}

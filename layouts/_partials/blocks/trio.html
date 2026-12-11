@@ -1,0 +1,6 @@
+{{- /* Three ideas side by side under the lamp. label, title, lead, items: [{title, note, text}], after (Markdown) */ -}}
+<section class="band dark li-lamp {{ .cls }}" data-lamp><div class="wrap">{{ partial "sechead.html" (dict "label" .b.label "title" .b.title "lead" .b.lead "page" .page) }}
+<div class="kthree">{{ range .b.items }}<div><b>{{ .title }}</b><span>{{ .note }}</span><p>{{ .text }}</p></div>{{ end }}</div>
+{{- with .b.after }}
+<p class="kflow">{{ . | $.page.RenderString }}</p>{{ end }}
+</div></section>

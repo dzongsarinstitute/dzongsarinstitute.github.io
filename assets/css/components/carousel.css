@@ -1,0 +1,162 @@
+/* Life: overlapping carousels; a band of colour behind the upper part of the photographs */
+.car-sec {
+  position:relative;
+  background:var(--paper);
+  padding-block:clamp(56px,7vw,104px) clamp(40px,5vw,72px);
+  --band:var(--maroon);
+}
+.car-sec.car-alt { --band:var(--saffron); }
+.car-head {
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:20px 32px;
+  flex-wrap:wrap;
+  margin-bottom:clamp(24px,3vw,40px);
+}
+.car-head .h-l {
+  margin:6px 0 0;
+  color:var(--maroon);
+}
+.car-head .label .tib { font-size:19px; }
+.car-ctl {
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.car-btn {
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  border:1px solid var(--maroon);
+  background:var(--paper);
+  color:var(--maroon);
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  transition:background .25s var(--ease),color .25s var(--ease),opacity .25s;
+}
+.car-btn svg {
+  width:22px;
+  height:22px;
+}
+.car-btn:hover:not(:disabled) {
+  background:var(--maroon);
+  color:var(--paper);
+}
+.car-btn:disabled {
+  opacity:.3;
+  cursor:default;
+}
+.car-btn:focus-visible {
+  outline:2px solid var(--coral);
+  outline-offset:3px;
+}
+.car-n {
+  font:500 14px var(--sans);
+  color:var(--ink-2);
+  letter-spacing:.06em;
+  min-width:60px;
+  text-align:center;
+}
+.car-n b {
+  color:var(--maroon);
+  font-weight:600;
+}
+.car {
+  position:relative;
+  outline:none;
+}
+.car:focus-visible {
+  outline:2px solid var(--coral);
+  outline-offset:8px;
+}
+.car-track {
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+.car-slide figure { margin:0; }
+.car-slide img {
+  width:100%;
+  aspect-ratio:4/3;
+  object-fit:cover;
+  display:block;
+}
+.car-slide figcaption {
+  font-size:14px;
+  color:var(--ink-2);
+  margin-top:8px;
+}
+.car-cap { display:none; }
+/* Without the script: a simple row that scrolls sideways */
+.car:not(.car-on) .car-track {
+  display:flex;
+  gap:16px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  padding-bottom:12px;
+}
+.car:not(.car-on) .car-slide {
+  flex:0 0 min(78%,520px);
+  scroll-snap-align:start;
+}
+/* With the script: the stage */
+.car-on {
+  height:clamp(260px,34vw,500px);
+  touch-action:pan-y;
+  user-select:none;
+}
+.car-on::before {
+  content:"";
+  position:absolute;
+  left:calc(50% - 50vw);
+  right:calc(50% - 50vw);
+  top:12%;
+  height:56%;
+  background:var(--band);
+  z-index:0;
+}
+.car-on .car-track {
+  position:absolute;
+  inset:0;
+  z-index:1;
+}
+.car-on .car-slide {
+  position:absolute;
+  left:50%;
+  top:0;
+  width:min(56%,700px);
+  transform-origin:50% 40%;
+  transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .5s var(--ease),filter .6s var(--ease);
+  cursor:pointer;
+}
+.car-on .car-slide:not(.on) { filter:saturate(.75) brightness(.92); }
+.car-on .car-slide.on { cursor:default; }
+.car-on .car-slide img {
+  box-shadow:0 26px 50px -28px rgba(40,15,10,.65);
+  -webkit-user-drag:none;
+}
+.car-on .car-slide figcaption { display:none; }
+.car-on ~ .car-cap {
+  display:block;
+  text-align:center;
+  margin:clamp(14px,2vw,22px) auto 0;
+  max-width:46ch;
+  font-size:15.5px;
+  color:var(--ink-2);
+  min-height:1.6em;
+}
+@media (max-width:700px) {
+  .car-on { height:calc((100vw - 32px) * .78 * .75 + 20px); }
+  .car-on .car-slide { width:78%; }
+  .car-btn {
+    width:44px;
+    height:44px;
+  }
+  .car-head { align-items:flex-start; }
+}
+.car-sec { overflow-x:clip; }
+/* Life: the carousels sit on plain paper, without the coloured bars behind them */
+.li-main .car-on::before { content:none; }
+.li-main .car-sec+.car-sec { border-top:1px solid var(--li-rule); }

@@ -1,0 +1,46 @@
+.pdfhead {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  margin-bottom:24px;
+}
+.pdfview {
+  background:#2a1d1a;
+  border-radius:4px;
+  overflow:hidden;
+}
+.pdfbar {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+  padding:10px;
+  color:var(--on-dark);
+  font-size:14px;
+}
+.pdfbar button {
+  all:unset;
+  cursor:pointer;
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--rule-dark);
+  font-size:22px;
+  line-height:1;
+}
+.pdfbar button:focus-visible { outline:2px solid var(--coral); }
+.pdfcanvas {
+  padding:0 12px 12px;
+  overflow-x:auto;
+}
+.pdfcanvas canvas {
+  display:block;
+  margin:0 auto;
+  max-width:100%;
+  background:#fff;
+}
+.pdfhead .who { margin-top: 6px; }

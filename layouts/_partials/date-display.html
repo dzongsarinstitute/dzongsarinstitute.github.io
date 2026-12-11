@@ -1,0 +1,5 @@
+{{- /* A page's date as shown to readers. Front matter `date_precision: year|month` for dates known only roughly. */ -}}
+{{- $prec := .Params.date_precision | default "day" -}}
+{{- if eq $prec "year" }}{{ .Date.Year }}
+{{- else if eq $prec "month" }}{{ .Date | time.Format (T "date_format_month") }}
+{{- else }}{{ .Date | time.Format (T "date_format_day") }}{{ end -}}

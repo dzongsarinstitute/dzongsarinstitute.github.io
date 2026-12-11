@@ -1,0 +1,4 @@
+{{- /* The six great subjects and their texts (data/subjects.yaml). */ -}}
+<section class="band paper-bg li-paper {{ .cls }}"><div class="wrap"><div class="subj-grid">
+{{- range $i, $s := hugo.Data.subjects }}<article class="subj" id="{{ .id }}"><span class="leaf-num tib">{{ partial "tibnum.html" (add $i 1) }}</span><div class="subj-head"><span class="tib">{{ .tibetan }}</span><h3>{{ partial "tr.html" .name }}</h3></div><p class="tib subj-leaf">{{ .leaf }}</p><ul>{{ range .texts }}<li><b>{{ partial "tr.html" .title }}</b>{{ with partial "tr.html" .author }} · {{ . }}{{ end }}</li>{{ end }}</ul></article>{{ end -}}
+</div></div></section>

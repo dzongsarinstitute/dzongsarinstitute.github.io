@@ -1,0 +1,16 @@
+{{- /* Filter chips for a list, one row per facet, shown only when a facet has two or more values.
+       dict: rows (one dict of facet values per item, in list order), facets (keys), target (list id), noun. */ -}}
+{{- $rows := .rows -}}
+{{- $groups := slice -}}
+{{- range $key := .facets -}}
+  {{- $vals := slice -}}
+  {{- range $rows }}{{ $v := index . $key }}{{ if and $v (not (in $vals $v)) }}{{ $vals = $vals | append $v }}{{ end }}{{ end -}}
+  {{- if ge (len $vals) 2 }}{{ $groups = $groups | append (dict "key" $key "vals" $vals) }}{{ end -}}
+{{- end -}}
+{{- with $groups -}}
+<div class="fbar" data-filter="#{{ $.target }}" data-noun="{{ $.noun }}">
+{{- range . }}{{ $key := .key }}<div class="fgroup" data-key="{{ $key }}" role="group" aria-label="{{ T (printf "filter_%s" $key) }}"><span class="flabel">{{ T (printf "filter_%s" $key) }}</span><button type="button" class="fchip" data-v="" aria-pressed="true">{{ T "filter_all" }}</button>
+  {{- range .vals }}<button type="button" class="fchip" data-v="{{ . }}" aria-pressed="false">{{ . }} <small>{{ len (where $rows $key .) }}</small></button>{{ end -}}
+</div>{{ end -}}
+<p class="fcount" aria-live="polite"></p></div><p class="fempty" hidden>{{ T "filter_empty" (dict "noun" $.noun) }} <button type="button" class="fclear">{{ T "filter_show_all" }}</button></p>
+{{- end -}}

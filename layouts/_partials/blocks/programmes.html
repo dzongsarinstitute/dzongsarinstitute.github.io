@@ -1,0 +1,3 @@
+{{- /* Programmes, each with a photograph. label, title, lead, items: [{photo, tag, title, line, items}] */ -}}
+<section class="band paper-bg li-paper {{ .cls }}"><div class="wrap">{{ partial "sechead.html" (dict "label" .b.label "title" .b.title "lead" .b.lead "page" .page) }}
+<div class="kprogs">{{ range $i, $g := .b.items }}<article class="kprog">{{ partial "win.html" (dict "src" .photo "alt" .title "page" $.page) }}<div><span class="kn tib">{{ partial "tibnum.html" (add $i 1) }}</span><p class="ktag">{{ .tag }}</p><h3>{{ .title }}</h3><p class="kline">{{ .line }}</p><p class="kitems">{{ .items }}</p></div></article>{{ end }}</div></div></section>

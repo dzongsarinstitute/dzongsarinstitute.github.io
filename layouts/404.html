@@ -1,0 +1,7 @@
+{{ define "main" }}
+<section class="li-paper li-opening li-short" aria-label="{{ T "introduction" }}"><div class="wrap">
+<nav class="li-crumbs li-mono" aria-label="{{ T "breadcrumb" }}"><a href="{{ site.Home.RelPermalink }}">{{ T "home" }}</a></nav>
+<h1 class="li-h1"><span>{{ T "not_found_title" }}</span></h1><p class="li-intro">{{ T "not_found_text" }}</p>
+<p class="mt-m">{{ partial "arrow.html" (dict "href" "/" "text" (T "home")) }}</p>
+</div></section>
+{{ end }}

@@ -1,0 +1,2 @@
+{{- $f := partial "pdf-size.html" . -}}
+<a class="pdfcard" href="{{ .RelPermalink }}" data-type="PDF" data-lang="{{ .Params.document_language }}">{{ partial "icons/pdf.html" }}<div><p class="post-meta"><span class="cat">PDF</span><span>{{ .Params.document_language }}</span><span>{{ $f.size }}</span></p><h3>{{ .Title }}</h3><p class="who">{{ .Params.author }}</p><p>{{ .Description }}</p><span class="more">{{ T "read_or_download" }} {{ partial "icons/arrow.html" }}</span></div></a>

@@ -1,0 +1,164 @@
+/* Khenchen map */
+.gallery3 {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));
+  gap:24px;
+}
+.gallery3.two {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  margin-top:36px;
+  max-width:620px;
+}
+.gallery3.two .pic-in { aspect-ratio:3/4; }
+/* Images: full-bleed, inline documentary, sequence */
+.pic {
+  position:relative;
+  margin:0;
+  max-width:100%;
+}
+.pic-in {
+  display:block;
+  overflow:hidden;
+  aspect-ratio:4/3;
+  background:var(--paper-2);
+  border-radius:3px;
+}
+.pic-in img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform 1.4s var(--ease);
+}
+a:hover .pic-in img { transform:scale(1.03); }
+/* Photographs: a coral line draws across and the picture follows it */
+.li-shot {
+  display:grid;
+  grid-template-areas:"pic" "cap";
+  margin:0;
+  min-width:0;
+}
+.li-frame {
+  grid-area:pic;
+  position:relative;
+  overflow:hidden;
+  background:#D9D0C3;
+  aspect-ratio:3/2;
+}
+.li-frame img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  max-width:none;
+}
+.li-edge {
+  grid-area:pic;
+  justify-self:start;
+  width:0;
+  border-right:2px solid var(--coral);
+  opacity:0;
+  pointer-events:none;
+}
+.li-shot figcaption {
+  grid-area:cap;
+  margin-top:10px;
+  color:var(--ink-2);
+  font-size:11.5px;
+  line-height:1.5;
+}
+.li-rv .li-frame {
+  clip-path:inset(0 100% 0 0);
+  transition:clip-path var(--li-slow) var(--li-ease);
+}
+.li-rv .li-frame img {
+  transform:scale(1.06);
+  transition:transform 2s var(--li-ease);
+}
+.li-rv .li-edge {
+  opacity:1;
+  transition:width var(--li-slow) var(--li-ease),opacity .4s 1.15s;
+}
+.li-rv .li-shot.on .li-frame { clip-path:inset(0 0 0 0); }
+.li-rv .li-shot.on .li-frame img { transform:none; }
+.li-rv .li-shot.on .li-edge {
+  width:100%;
+  opacity:0;
+}
+.li-wide { margin-top:clamp(32px,4vw,56px); }
+.li-wide .li-frame {
+  aspect-ratio:auto;
+  height:clamp(240px,36vw,540px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .li-rv .li-frame { clip-path:none; }
+  .li-rv .li-frame img { transform:none; }
+  .li-rv .li-edge { display:none; }
+}
+/* Photographs across the inner pages: the same line of ink reveals them */
+.li-pic { position:relative; }
+.li-pic::after {
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  bottom:0;
+  width:0;
+  border-right:2px solid var(--coral);
+  opacity:0;
+  pointer-events:none;
+}
+.li-rv .li-pic .pic-in {
+  clip-path:inset(0 100% 0 0);
+  transition:clip-path var(--li-slow) var(--li-ease);
+}
+.li-rv .li-pic::after {
+  opacity:1;
+  transition:width var(--li-slow) var(--li-ease),opacity .4s 1.15s;
+}
+.li-rv .li-pic.on .pic-in { clip-path:inset(0 0 0 0); }
+.li-rv .li-pic.on::after {
+  width:100%;
+  opacity:0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .li-rv .li-pic .pic-in { clip-path:none; }
+  .li-pic::after { display:none; }
+}
+.li-rv .li-frame,
+.li-rv .li-pic .pic-in {
+  clip-path:none;
+}
+.li-edge,
+.li-pic::after {
+  display:none;
+}
+.li-rv .li-frame,
+.li-rv .li-pic .pic-in {
+  -webkit-mask-image:url(../images/ink-blot.svg);
+  mask-image:url(../images/ink-blot.svg);
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
+  -webkit-mask-position:var(--ix,38%) var(--iy,46%);
+  mask-position:var(--ix,38%) var(--iy,46%);
+  -webkit-mask-size:0% 0%;
+  mask-size:0% 0%;
+  transition:-webkit-mask-size 1.5s var(--li-ease),mask-size 1.5s var(--li-ease);
+}
+.li-rv .li-shot.on .li-frame,
+.li-rv .li-pic.on .pic-in {
+  -webkit-mask-size:340% 340%;
+  mask-size:340% 340%;
+}
+/* once the ink has spread, the mask is removed so nothing is redrawn while scrolling */
+.li-rv .li-shot.inked .li-frame,
+.li-rv .li-pic.inked .pic-in {
+  -webkit-mask-image:none;
+  mask-image:none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .li-rv .li-frame,
+  .li-rv .li-pic .pic-in {
+    -webkit-mask-image:none;
+    mask-image:none;
+  }
+}

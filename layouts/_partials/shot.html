@@ -1,0 +1,5 @@
+{{- /* A photograph revealed by a line of ink when it is first seen, with a small caption below.
+       dict: src, alt, caption, pos, class (e.g. "li-wide"), lazy, page. */ -}}
+{{- $sizes := cond (in (.class | default "") "li-wide") "100vw" "(max-width: 900px) 100vw, 60vw" -}}
+<figure class="li-shot{{ with .class }} {{ . }}{{ end }}" data-reveal><div class="li-frame">{{ partial "img.html" (dict "src" .src "alt" .alt "pos" .pos "lazy" .lazy "sizes" $sizes "page" .page) }}</div><span class="li-edge" aria-hidden="true"></span><figcaption class="li-mono">{{ .caption | default .alt }}</figcaption></figure>
+{{- /**/ -}}

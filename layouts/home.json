@@ -1,0 +1,18 @@
+{{- /* The search index of this language: one entry per page (title t, group s, address h, keywords k),
+       plus the six subjects and the departments, which have their own anchors. */ -}}
+{{- $out := slice -}}
+{{- range site.Pages -}}
+  {{- if and (ne .Kind "home") (not .Params.noindex) .Title -}}
+    {{- $group := "" -}}
+    {{- $p := . -}}
+    {{- range site.Menus.main }}{{ $g := . }}{{ range .Children }}{{ if $p.IsMenuCurrent "main" . }}{{ $group = partial "group-name.html" $g }}{{ end }}{{ end }}{{ end -}}
+    {{- if and .IsPage (ne .Parent.Kind "home") }}{{ $group = .Parent.Title }}{{ end -}}
+    {{- $k := delimit (slice (.Params.keywords | default "") (.Params.intro | default "") .Description) " " -}}
+    {{- $out = $out | append (dict "t" .Title "s" $group "h" .RelPermalink "k" (plainify $k)) -}}
+    {{- range .Params.blocks -}}
+      {{- if eq .type "departments" }}{{ range .items }}{{ $out = $out | append (dict "t" .title "s" $p.Title "h" (printf "%s#%s" $p.RelPermalink .id) "k" (truncate 80 "" .text)) }}{{ end }}{{ end -}}
+      {{- if eq .type "subjects" }}{{ range hugo.Data.subjects }}{{ $titles := slice }}{{ range .texts }}{{ $titles = $titles | append (partial "tr.html" .title) }}{{ end }}{{ $out = $out | append (dict "t" (partial "tr.html" .name) "s" $p.Title "h" (printf "%s#%s" $p.RelPermalink .id) "k" (delimit $titles " ")) }}{{ end }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $out | jsonify -}}

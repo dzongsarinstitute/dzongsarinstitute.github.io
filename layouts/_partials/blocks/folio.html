@@ -1,0 +1,8 @@
+{{- /* A reading column with notes in the margin; plain years in the notes are circled in ink.
+       rows: [{text, notes: […]}], photos: [{src, alt, pos}] (optional, shown below) */ -}}
+<section class="li-paper {{ .cls }}"><div class="wrap">
+<div class="li-folio">{{ partial "rows.html" (dict "rows" .b.rows "page" .page) }}</div>
+{{- with .b.photos }}
+<div class="gallery3{{ if eq (len .) 2 }} two{{ end }}">{{ range . }}{{ partial "win.html" (dict "src" .src "alt" .alt "pos" .pos "page" $.page) }}{{ end }}</div>
+{{- end }}
+</div></section>

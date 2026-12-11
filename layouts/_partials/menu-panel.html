@@ -1,0 +1,16 @@
+{{- $page := . -}}
+<div class="panel mpanel" id="menuPanel" aria-hidden="true" role="dialog" aria-label="{{ T "menu" }}"><div class="mp-pic" aria-hidden="true"><img alt="" src="{{ partial "image-url.html" (dict "src" "scene") }}" loading="lazy" decoding="async"></div><div class="mp-main"><div class="panel-top"><svg class="logo" width="42" height="42" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo"/></svg><button class="close" type="button" data-close>{{ T "close" }} <span aria-hidden="true">✕</span></button></div><div class="mp-tools"><button type="button" class="mp-search" id="mSearch">{{ partial "icons/search.html" }}{{ T "search_label" }}</button><div class="mp-langs"><p class="mg-h">{{ T "language" }}</p><ul>{{ partial "lang-items.html" . }}</ul></div></div><div class="mgroups">
+{{- $loose := slice }}
+{{- range site.Menus.main }}
+  {{- if .HasChildren }}
+<div class="mg"><p class="mg-h">{{ partial "group-name.html" . }}</p><ul>
+    {{- range .Children }}{{ $m := partial "menu-entry.html" . }}<li><a href="{{ $m.url }}" data-mi="{{ partial "image-url.html" (dict "src" (.Params.image | default "scene")) }}"{{ if $page.IsMenuCurrent "main" . }} aria-current="page"{{ end }}{{ with $m.lang }} hreflang="{{ . }}"{{ end }}>{{ $m.title }}</a></li>{{ end -}}
+</ul></div>
+  {{- else }}{{ $loose = $loose | append . }}{{ end }}
+{{- end }}
+{{- with $loose }}
+<div class="mg"><p class="mg-h">{{ T "menu_explore" }}</p><ul>
+  {{- range . }}{{ $m := partial "menu-entry.html" . }}<li><a href="{{ $m.url }}" data-mi="{{ partial "image-url.html" (dict "src" (.Params.image | default "scene")) }}"{{ if $page.IsMenuCurrent "main" . }} aria-current="page"{{ end }}{{ with $m.lang }} hreflang="{{ . }}"{{ end }}>{{ $m.title }}</a></li>{{ end -}}
+</ul></div>
+{{- end }}
+</div></div></div>

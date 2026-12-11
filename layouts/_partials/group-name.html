@@ -1,0 +1,3 @@
+{{- /* A menu group's name in the current language: i18n key menu_<identifier>, else the name in menus.toml. */ -}}
+{{- $t := T (printf "menu_%s" (.Identifier | replaceRE "-" "_")) -}}
+{{- return ($t | default .Name) -}}

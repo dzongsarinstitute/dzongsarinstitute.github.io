@@ -1,0 +1,7 @@
+{{- /* Two or three photographs side by side, with an optional heading and link.
+       label, tibetan, title, lead, photos: [{src, alt, pos}], link: {href, text} */ -}}
+<section class="band li-paper {{ .cls }}"><div class="wrap">
+{{- with .b.title }}{{ partial "sechead.html" (dict "label" $.b.label "tibetan" $.b.tibetan "title" . "lead" $.b.lead "page" $.page) }}{{ end -}}
+<div class="gallery3{{ if eq (len .b.photos) 2 }} two{{ end }}">{{ range .b.photos }}{{ partial "win.html" (dict "src" .src "alt" .alt "pos" .pos "page" $.page) }}{{ end }}</div>
+{{- with .b.link }}<p class="mt-l">{{ partial "arrow.html" . }}</p>{{ end }}
+</div></section>

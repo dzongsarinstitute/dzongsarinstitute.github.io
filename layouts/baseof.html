@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+{{ partial "head.html" . }}
+</head>
+<body>
+{{ partial "icons/logo-symbol.html" . }}
+{{ partial "header.html" . }}
+<main id="main" class="{{ with .Params.main_class }}{{ . }} {{ end }}li-main">
+{{ block "main" . }}{{ end }}
+</main>
+{{ partial "footer.html" . }}
+{{ partial "scripts.html" . }}
+</body>
+</html>

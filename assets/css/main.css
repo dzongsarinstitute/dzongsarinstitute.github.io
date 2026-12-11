@@ -1,0 +1,44 @@
+/* ==========================================================================
+   Dzongsar Institute: the "Lamp and ink" design.
+   Hugo bundles this file and everything it imports into one minified stylesheet
+   (layouts/_partials/head.html, css.Build). No Sass, no Node: plain CSS.
+
+   The order below is the cascade order: a later file wins over an earlier one when two rules
+   are equally specific. Add new rules to the file of the component they style; add a new file
+   for a new component or page, and import it here, in the matching group.
+   ========================================================================== */
+
+/* Base: fonts, design tokens, plain elements and shared typography */
+@import "base/fonts.css";
+@import "base/tokens.css";
+@import "base/base.css";
+
+/* Components: used on many pages */
+@import "components/header.css";       /* top bar, dropdowns, language list */
+@import "components/panels.css";       /* full-screen menu and search */
+@import "components/footer.css";
+@import "components/buttons.css";      /* .btn, .arrow links */
+@import "components/surfaces.css";     /* paper and lamp sections (.li-paper, .li-lamp) */
+@import "components/opening.css";      /* page openings, the held opening and rising sheet */
+@import "components/photos.css";       /* photographs revealed by ink, galleries */
+@import "components/story.css";        /* chapters, route, reading rows, margin notes, dates */
+@import "components/statements.css";   /* the aim and the prayer */
+@import "components/lists.css";        /* news rows, PDF cards, "to come" notes */
+@import "components/filters.css";      /* filter chips above lists */
+@import "components/carousel.css";     /* Life at Dzongsar */
+@import "components/pdf.css";          /* the PDF reader */
+
+/* Pages: styles used by one page only */
+@import "pages/home.css";
+@import "pages/abbots.css";
+@import "pages/shedra.css";
+@import "pages/tibetan-studies.css";
+@import "pages/kanishka.css";
+@import "pages/departments.css";
+@import "pages/languages.css";
+@import "pages/contact.css";
+
+/* Last: motion (page transitions, reduced motion), small utilities, other languages */
+@import "base/motion.css";
+@import "base/utilities.css";
+@import "base/languages.css";

@@ -1,0 +1,27 @@
+{{- /* The opening of every inner page: path, Tibetan and English title, introduction, and a photograph
+       beside the title (opening: split), below it (wide, the default when there is an image), none (short),
+       or filling the screen with the title on it (scene).
+       dict: page, hold (true when the first section rises over the opening like a sheet). */ -}}
+{{- $p := .page -}}
+{{- $img := $p.Params.image -}}
+{{- $style := $p.Params.opening | default (cond (isset $p.Params "image") "wide" "short") -}}
+{{- $heading := $p.Params.heading | default $p.Title -}}
+{{- $tib := cond (eq site.Language.Lang "bo") "" ($p.Params.tibetan | default "") -}}
+{{- $intro := $p.Params.intro | default $p.Description -}}
+{{- if eq $style "scene" }}
+<section class="li-scene li-scene-inner" aria-label="{{ T "introduction" }}">
+<figure class="li-scene-pic">{{ partial "img.html" (dict "src" $img.src "alt" $img.alt "pos" $img.pos "lazy" false "sizes" "100vw" "page" $p) }}</figure>
+<div class="wrap li-scene-in"><div class="li-panel">
+<div class="li-scene-name">{{ partial "crumbs.html" $p }}
+<h1 class="li-title">{{ with $tib }}<span class="tib">{{ . }}</span>{{ end }}<span class="li-en">{{ $heading }}</span></h1></div>
+<div class="li-scene-foot"><p class="li-sub">{{ $intro | $p.RenderString }}</p>{{- with $p.Params.auto_translated }}<p class="auto-note">{{ if eq . "partial" }}{{ T "auto_note_partial" }}{{ else }}{{ T "auto_note_full" }}{{ end }}</p>{{ end -}}</div>
+</div><p class="li-mono li-scene-cap">{{ $img.caption | default $img.alt }}</p></div>
+</section>
+{{- else }}
+<section class="li-paper li-opening{{ if eq $style "split" }} li-split{{ else if eq $style "short" }} li-short{{ end }}{{ if .hold }} li-hold{{ end }}" aria-label="{{ T "introduction" }}"><div class="wrap{{ if eq $style "split" }} li-open{{ end }}">
+{{- if eq $style "split" }}<div class="li-open-txt">{{ end -}}
+{{ partial "crumbs.html" $p }}<h1 class="li-h1">{{ with $tib }}<span class="tib">{{ . }}</span>{{ end }}<span>{{ $heading }}</span></h1>{{ with $intro }}<p class="li-intro">{{ . | $p.RenderString }}</p>{{ end }}{{- with $p.Params.auto_translated }}<p class="auto-note">{{ if eq . "partial" }}{{ T "auto_note_partial" }}{{ else }}{{ T "auto_note_full" }}{{ end }}</p>{{ end -}}
+{{- if eq $style "split" }}</div>{{ end -}}
+{{- if and $img (ne $style "short") }}{{ partial "shot.html" (dict "src" $img.src "alt" $img.alt "caption" $img.caption "pos" $img.pos "class" (cond (eq $style "wide") "li-wide" "") "lazy" false "page" $p) }}{{ end -}}
+</div></section>
+{{- end }}

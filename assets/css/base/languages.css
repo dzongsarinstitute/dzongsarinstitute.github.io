@@ -1,0 +1,50 @@
+/* ==========================================================================
+   Other languages. Tibetan (lang="bo") and Chinese (lang="zh-Hant") pages use the same design;
+   these rules only adjust type: Tibetan needs a larger size and taller lines (stacked letters must
+   never be clipped), and neither script uses capitals or wide letter-spacing in small labels.
+   ========================================================================== */
+:lang(bo) body,
+:lang(bo) .prose { line-height: 1.9; }
+:lang(bo) .li-mono,
+:lang(bo) .label,
+:lang(bo) .mg-h,
+:lang(bo) .flabel {
+  font-size: 15px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+:lang(bo) h1,
+:lang(bo) h2,
+:lang(bo) h3,
+:lang(bo) .li-h1,
+:lang(bo) .li-h2,
+:lang(bo) .li-en { line-height: 1.6; letter-spacing: 0; }
+:lang(bo) .li-intro,
+:lang(bo) .li-sub,
+:lang(bo) .li-statement,
+:lang(bo) .li-col p { line-height: 1.9; }
+
+:lang(zh) {
+  --serif: "Newsreader", "Songti TC", "Noto Serif TC", "PMingLiU", serif;
+  --sans: "IBM Plex Sans", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+}
+:lang(zh) .li-mono,
+:lang(zh) .label { letter-spacing: .04em; }
+:lang(zh) .li-intro,
+:lang(zh) .li-col p,
+:lang(zh) .prose { line-height: 1.8; }
+
+/* The note on pages translated automatically and not yet reviewed */
+.auto-note {
+  margin: 0 0 18px;
+  padding: 10px 14px;
+  border-left: 2px solid var(--saffron);
+  background: var(--leaf);
+  color: var(--ink-2);
+  font: 14px/1.5 var(--sans);
+}
+:lang(bo) .auto-note { font-family: var(--tib); font-size: 16px; line-height: 1.8; }
+
+/* Margin notes: Tibetan needs a little more size to stay legible */
+:lang(bo) .li-side-note { font-size: 15px; line-height: 1.7; }
+:lang(bo) .li-side-note .li-mono { font-size: 15px; }

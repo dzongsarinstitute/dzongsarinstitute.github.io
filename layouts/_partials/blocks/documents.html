@@ -1,0 +1,12 @@
+{{- /* A list of articles or documents with filters by language and format.
+       source: section (this section's pages, the default) or pdfs (every page on the site with a PDF). */ -}}
+{{- $items := .page.RegularPages -}}
+{{- if eq .b.source "pdfs" }}{{ $items = where site.RegularPages "Params.pdf" "!=" nil }}{{ end -}}
+{{- $rows := slice }}{{ range $items }}{{ $rows = $rows | append (dict "lang" (.Params.document_language | default .Language.Label) "type" (cond (isset .Params "pdf") "PDF" (T "type_article"))) }}{{ end -}}
+{{- $id := .b.id | default "docList" -}}
+<section class="band paper-bg li-paper {{ .cls }}"><div class="wrap narrow">
+{{- with .b.label }}<p class="label docs-label">{{ . }}</p>{{ end -}}
+{{- partial "filter-bar.html" (dict "rows" $rows "facets" (.b.facets | default (slice "lang" "type")) "target" $id "noun" (.b.noun | default (T "noun_articles"))) -}}
+<div id="{{ $id }}">{{ range $items }}{{ if .Params.pdf }}{{ partial "pdf-card.html" . }}{{ else }}{{ partial "post-card.html" . }}{{ end }}{{ end }}</div>
+{{- with .b.soon }}<div class="mt-l">{{ partial "soon.html" . }}</div>{{ end }}
+</div></section>

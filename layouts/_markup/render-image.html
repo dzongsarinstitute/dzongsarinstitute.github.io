@@ -1,0 +1,3 @@
+{{- /* A Markdown image, ![What the photo shows](photo.jpg "Optional caption"), becomes a photograph revealed by ink,
+       with responsive WebP copies. The photo can sit next to the page's index file or in assets/images/. */ -}}
+{{- partial "shot.html" (dict "src" .Destination "alt" .Text "caption" (.Title | default .Text) "page" .Page) -}}

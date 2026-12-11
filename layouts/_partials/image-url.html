@@ -1,0 +1,4 @@
+{{- /* URL of a 960px WebP copy of a photo (for the menu's changing picture). */ -}}
+{{- $r := partial "image-resource.html" . -}}
+{{- $w := cond (gt $r.Width 960) 960 $r.Width -}}
+{{- return ($r.Resize (printf "%dx webp" $w)).RelPermalink -}}

@@ -1,0 +1,9 @@
+{{- /* Reading rows: the text (or a photo, or a short list) in the column, notes in the margin. dict: rows, page. */ -}}
+{{- $page := .page -}}
+{{- range .rows }}
+<div class="li-row"><div class="li-col">
+{{- with .text }}{{ . | $page.RenderString (dict "display" "block") }}{{ end -}}
+{{- with .photo }}{{ partial "shot.html" (dict "src" .src "alt" .alt "caption" .caption "pos" .pos "page" $page) }}{{ end -}}
+{{- with .list }}<h3 class="li-h3">{{ .title }}</h3><ol class="li-since">{{ range .items }}<li><span class="li-mono">{{ .year }}</span><div><b>{{ .title }}</b><p>{{ .text }}</p></div></li>{{ end }}</ol>{{ end -}}
+</div>{{ with .notes }}<aside class="li-side-note">{{ range . }}{{ partial "note.html" . }}{{ end }}</aside>{{ end }}</div>
+{{- end }}

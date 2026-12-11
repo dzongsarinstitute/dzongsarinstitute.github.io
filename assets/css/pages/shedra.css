@@ -1,0 +1,56 @@
+/* Subject leaves (static) */
+.subj-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));
+  gap:22px;
+}
+.subj {
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  scroll-margin-top:110px;
+}
+.subj .leaf-num {
+  position:absolute;
+  right:28px;
+  top:20px;
+  color:var(--coral-ink);
+  font-size:22px;
+}
+.subj-head {
+  display:flex;
+  align-items:baseline;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.subj-head .tib {
+  font-size:34px;
+  color:var(--maroon);
+  line-height:1.4;
+}
+.subj-head h3 {
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:28px;
+}
+.subj-leaf {
+  font-size:16px;
+  color:var(--ink-2);
+}
+.subj ul {
+  margin:0;
+  padding:0;
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  font-size:15px;
+  color:var(--ink-2);
+  border-top:1px solid var(--leaf-line);
+  padding-top:12px;
+}
+.subj li b {
+  color:var(--ink);
+  font-weight:500;
+}
+.leaf-num { display:none; }

@@ -1,0 +1,4 @@
+{{- /* Numbered cards (Tibetan numerals). label, title, lead, items: [{title, text}] */ -}}
+<section class="band paper-bg li-paper {{ .cls }}"><div class="wrap">{{ partial "sechead.html" (dict "label" .b.label "title" .b.title "lead" .b.lead "page" .page) }}<ol class="kcommit">
+{{- range $i, $c := .b.items }}<li class="block"><span class="cn tib">{{ partial "tibnum.html" (add $i 1) }}</span><h3>{{ .title }}</h3><p>{{ .text }}</p></li>{{ end -}}
+</ol></div></section>

@@ -1,0 +1,13 @@
+{{- $contact := site.GetPage "/contact" | default ((index hugo.Sites 0).GetPage "/contact") -}}
+<footer class="foot"><div class="wrap">
+<div class="foot-top"><div class="foot-id">{{ partial "icons/logo.html" }}<span class="tib">{{ site.Params.nameTibetan }}</span><b>{{ site.Params.name }}</b><p>{{ site.Params.address }}</p><p class="small">
+{{- with site.Params.phone }}{{ . }} · {{ end }}{{ with site.Params.email }}<a href="mailto:{{ . }}">{{ . }}</a> · {{ end }}
+{{- if not (or site.Params.phone site.Params.email) }}{{ T "contact_to_come" }} {{ end -}}
+<a href="{{ $contact.RelPermalink }}">{{ T "contact_page" }}</a></p></div>
+<div class="foot-cols">
+{{- range site.Menus.footer }}
+<div><h4>{{ partial "group-name.html" . }}</h4><ul>{{ range .Children }}{{ $m := partial "menu-entry.html" . }}<li><a href="{{ $m.url }}"{{ with $m.lang }} hreflang="{{ . }}"{{ end }}>{{ $m.title }}</a></li>{{ end }}</ul></div>
+{{- end }}
+</div></div>
+<div class="foot-bot"><span>© {{ now.Year }} {{ site.Params.name }}</span><span>{{ range $i, $s := hugo.Sites }}{{ if $i }} · {{ end }}<a href="{{ $s.Home.RelPermalink }}" lang="{{ $s.Language.Locale }}"{{ if eq $s.Language.Lang "bo" }} class="tib"{{ end }}>{{ $s.Language.Label }}</a>{{ end }}</span></div>
+</div></footer>

@@ -1,0 +1,5 @@
+{{- /* A value in the current language. Accepts a plain string (same in every language) or a map
+       such as {en: "…", zh: "…"}; falls back to English. */ -}}
+{{- $v := . -}}
+{{- if reflect.IsMap $v -}}{{- $v = index $v site.Language.Lang | default (index $v "en") -}}{{- end -}}
+{{- return $v -}}

@@ -1,0 +1,7 @@
+{{- /* One item in a margin note. A plain string, or one of: {tib: …} {date: 1917} {flag: …} {link: {href, text}}. */ -}}
+{{- if reflect.IsMap . -}}
+  {{- with .tib }}<span class="tib">{{ . }}</span>{{ end -}}
+  {{- with .date }}{{ partial "date.html" . }}{{ end -}}
+  {{- with .flag }}<span class="flag">{{ . }}</span>{{ end -}}
+  {{- with .link }}<span><a href="{{ partial "page-url.html" .href }}">{{ .text }}</a></span>{{ end -}}
+{{- else -}}<span>{{ . }}</span>{{- end -}}

@@ -1,0 +1,82 @@
+/* List filters: one row of chips per facet, shown only when there is a real choice */
+.fbar {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:14px 28px;
+  margin-bottom:clamp(28px,3vw,44px);
+  padding-bottom:18px;
+  border-bottom:1px solid var(--rule);
+}
+.fgroup {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.flabel {
+  font:600 11.5px var(--sans);
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--saffron-ink);
+  margin-right:4px;
+}
+.fchip {
+  font:500 14px var(--sans);
+  color:var(--ink);
+  background:transparent;
+  border:1px solid rgba(74,31,28,.28);
+  border-radius:999px;
+  padding:7px 15px;
+  cursor:pointer;
+  transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease);
+}
+.fchip small {
+  font-size:12px;
+  color:var(--ink-2);
+  margin-left:2px;
+}
+.fchip:hover { border-color:var(--maroon); }
+.fchip[aria-pressed="true"] {
+  background:var(--maroon);
+  border-color:var(--maroon);
+  color:var(--paper);
+}
+.fchip[aria-pressed="true"] small { color:rgba(246,240,230,.7); }
+.fchip:focus-visible {
+  outline:2px solid var(--coral);
+  outline-offset:2px;
+}
+.fcount {
+  margin:0 0 0 auto;
+  font-size:14px;
+  color:var(--ink-2);
+}
+.fempty {
+  padding:40px 0;
+  color:var(--ink-2);
+  font-size:17px;
+}
+.fclear {
+  font:inherit;
+  color:var(--coral-ink);
+  background:none;
+  border:0;
+  border-bottom:1px solid currentColor;
+  padding:0;
+  cursor:pointer;
+}
+@media (max-width:600px) {
+  .fbar { gap:12px; }
+  .fgroup {
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    margin-inline:-16px;
+    padding-inline:16px;
+    scrollbar-width:none;
+    width:calc(100% + 32px);
+  }
+  .fgroup::-webkit-scrollbar { display:none; }
+  .fchip { flex:0 0 auto; }
+  .fcount { margin-left:0; }
+}

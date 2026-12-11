@@ -1,0 +1,5 @@
+{{- /* A list of facts with an optional box beside it. label, items: [{term, text}], aside: {label, items} */ -}}
+<section class="band li-paper {{ .cls }}"><div class="wrap two-col"><div class="main"><p class="label">{{ .b.label }}</p><dl class="kfacts">{{ range .b.items }}<dt>{{ .term }}</dt><dd>{{ .text }}</dd>{{ end }}</dl></div>
+{{- with .b.aside }}
+<aside><div class="block"><p class="label">{{ .label }}</p><dl class="kfacts small">{{ range .items }}<dt>{{ .term }}</dt><dd>{{ .text }}</dd>{{ end }}</dl></div></aside>{{ end }}
+</div></section>

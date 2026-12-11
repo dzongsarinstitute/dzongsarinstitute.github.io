@@ -1,0 +1,87 @@
+# 中文（繁體）介面文字。與 i18n/en.yaml 相同的鍵；缺少的鍵會顯示英文。
+# REVIEW NEEDED: translated by Claude (December 2026), not yet checked by a Chinese editor.
+# Terms follow the Institute's earlier Chinese site: 宗薩佛學院, 校長 (abbots), 炯達拉 (Chauntra).
+
+skip: 跳至內容
+brand_home: 宗薩佛學院首頁
+nav_main: 主選單
+language: 語言
+lang_available: 已有
+lang_missing: 準備中
+search: 搜尋
+search_label: 搜尋佛學院網站
+search_placeholder: 中觀、校長、博士、梵文…
+search_try: "試試："
+search_none: "找不到「{q}」。"
+menu: 選單
+close: 關閉
+menu_institute: 佛學院
+menu_study: 學習
+menu_research: 研究
+menu_explore: 其他
+menu_research_news: 研究與消息
+
+contact_to_come: 電話、電子郵件及辦公時間將由辦公室提供。
+contact_page: 聯絡我們
+address: 地址
+phone: 電話
+email: 電子郵件
+hours: 辦公時間
+open_in_maps: 在地圖中開啟
+
+home: 首頁
+breadcrumb: 導覽路徑
+introduction: 簡介
+chapters: 章節
+contents: 目錄
+chapter: 第 {{ .n }} 章
+our_aim: 我們的宗旨
+our_prayer: 祈願文
+prayer_aria: 佛學院的祈願文
+at_a_glance: 概覽
+read_more: 閱讀更多
+next: "下一篇："
+all_in: "全部{{ .title }}"
+photo_prev: 上一張照片
+photo_next: 下一張照片
+slide_n_of: "第 {{ .n }} 張，共 {{ .total }} 張"
+subject_texts:
+  one: "{n} 部論典"
+  other: "{n} 部論典"
+
+date_format_day: 2006年1月2日
+date_format_month: 2006年1月
+
+filter_year: 年份
+filter_cat: 類別
+filter_lang: 語言
+filter_type: 形式
+filter_all: 全部
+filter_count_all: "共 {n} 則{noun}"
+filter_count_some: "顯示 {x} / {n} 則{noun}"
+filter_empty: 沒有符合條件的{{ .noun }}。
+filter_show_all: 顯示全部
+noun_posts: 消息
+noun_articles: 文章
+noun_items: 文件
+type_article: 文章
+
+read_or_download: 閱讀或下載
+pdf_download: 下載 PDF
+pdf_prev: 上一頁
+pdf_next: 下一頁
+pdf_loading: 載入中…
+pdf_page: "第 {n} 頁，共 {total} 頁"
+pdf_pages:
+  one: "{{ . }} 頁"
+  other: "{{ . }} 頁"
+pdf_no_viewer: 閱讀器無法在此載入，請使用下載。
+pdf_fail: 無法在此顯示 PDF，請使用下載。
+pdf_page_fail: 無法顯示此頁，請使用下載。
+
+not_found_title: 找不到此頁
+not_found_text: 此頁已移動或不存在。
+
+auto_note_full: 本頁為機器翻譯，尚待人工審閱。
+auto_note_partial: 本頁正文取自佛學院原有的中文譯文；部分標題與圖片說明為機器翻譯，尚待審閱。
+untranslated_home: 首頁尚未譯成中文，暫以英文顯示。

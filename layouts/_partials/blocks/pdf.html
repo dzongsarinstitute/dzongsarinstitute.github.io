@@ -1,0 +1,9 @@
+{{- /* A PDF to read on the page (page by page) or download. Front matter: pdf (file next to the page),
+       document_language, pdf_pages (optional), author. */ -}}
+{{- $p := .page -}}
+{{- $f := partial "pdf-size.html" $p -}}
+<section class="band paper-bg li-paper {{ .cls }}"><div class="wrap">
+<div class="pdfhead"><div><p class="post-meta"><span class="cat">PDF</span><span>{{ $p.Params.document_language }}</span><span>{{ with $p.Params.pdf_pages }}{{ T "pdf_pages" . }} · {{ end }}{{ $f.size }}</span></p>{{ with $p.Params.author }}<p class="who">{{ . }}</p>{{ end }}</div>
+<div class="btns"><a class="btn btn-ink" href="{{ $f.file.RelPermalink }}" target="_blank" rel="noopener">{{ T "pdf_download" }} {{ partial "icons/arrow.html" }}</a></div></div>
+<div class="pdfview" id="pdfView" data-src="{{ $f.file.RelPermalink }}"><div class="pdfbar"><button type="button" id="pdfPrev" aria-label="{{ T "pdf_prev" }}">‹</button><span id="pdfPage">{{ T "pdf_loading" }}</span><button type="button" id="pdfNext" aria-label="{{ T "pdf_next" }}">›</button></div><div class="pdfcanvas"><canvas id="pdfCanvas"></canvas></div></div>
+</div></section>

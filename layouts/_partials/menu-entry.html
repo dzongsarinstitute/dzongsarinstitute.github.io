@@ -1,0 +1,14 @@
+{{- /* Resolves a menu entry in the current language. If the page is not translated yet,
+       it falls back to the English page (fallback = true). Returns a dict. */ -}}
+{{- $e := . -}}
+{{- $p := $e.Page -}}
+{{- $fallback := false -}}
+{{- if and (not $p) $e.PageRef -}}
+  {{- $p = (index hugo.Sites 0).GetPage $e.PageRef -}}
+  {{- $fallback = true -}}
+{{- end -}}
+{{- $r := dict "url" $e.URL "title" $e.Name "short" $e.Name "tagline" "" "lang" "" -}}
+{{- with $p -}}
+  {{- $r = dict "url" .RelPermalink "title" .Title "short" .LinkTitle "tagline" (.Params.tagline | default "") "lang" (cond $fallback .Language.Locale "") -}}
+{{- end -}}
+{{- return $r -}}

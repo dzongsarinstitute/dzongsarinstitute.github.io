@@ -1,61 +1,32 @@
-colorScheme = "dzongsar"
-defaultAppearance = "light"
-autoSwitchAppearance = true
+# Site-wide values. A language can override any of these in languages.toml under [<code>.params].
+name = "Dzongsar Khyentse Chökyi Lodrö Institute"
+nameTibetan = "རྫོང་སར་བཤད་གྲྭ་ཆོས་ཀྱི་བློ་གྲོས།"
+shortTibetan = "རྫོང་སར་བཤད་གྲྭ།"
+brand = "Dzongsar Institute"
+address = "P.O. Chauntra, District Mandi 175032, Himachal Pradesh, India"
+mapsURL = "https://www.google.com/maps/search/Dzongsar+Khyentse+Chokyi+Lodro+Institute+Chauntra"
+description = "Dzongsar Khyentse Chökyi Lodrö Institute, a monastic college at Chauntra, Himachal Pradesh, India."
 
-enableSearch = true
-enableCodeCopy = true
-enableStructuredBreadcrumbs = true
+# Social sharing picture (a photo name from assets/images, without .jpg) and its description.
+ogImage = "og"
+ogImageAlt = "Monks walking in a long line towards the main temple of Dzongsar Institute"
 
-mainSections = ["news-events"]
-copyright = "&copy; { year } Unofficial Dzongsar Institute Website"
+# Contact details, shown in the footer and on the Contact page once filled in.
+phone = ""
+email = ""
+hours = ""
 
-disableImageOptimization = false
-fingerprintAlgorithm = "sha512"
-
-defaultBackgroundImage = "img/dzongsar-background.jpg"
-defaultFeaturedImage = "img/kunga-wangchuk.jpg"
-
-[header]
-  layout = "fixed-gradient"
-
-[footer]
-  showMenu = true
-  showCopyright = true
-  showThemeAttribution = false
-  showAppearanceSwitcher = true
-  showScrollToTop = true
-
-[homepage]
-  layout = "background"
-  layoutBackgroundBlur = true
-  showRecent = true
-  showRecentItems = 8
-  showMoreLink = true
-  showMoreLinkDest = "news-events"
-  cardView = true
-
-[article]
-  showDate = true
-  showAuthor = false
-  showHero = true
-  heroStyle = "background"
-  showBreadcrumbs = true
-  showEdit = false
-  showHeadingAnchors = true
-  showPagination = true
-  showReadingTime = false
-  showTableOfContents = true
-  showRelatedContent = true
-  relatedContentLimit = 6
-  showTaxonomies = false
-  sharingLinks = ["facebook", "email"]
-
-[list]
-  showHero = false
-  showBreadcrumbs = true
-  showSummary = true
-  showCards = true
-  groupByYear = false
-
-[sitemap]
-  excludedKinds = []
+# Suggestions shown in the search panel before anything is typed.
+[[searchHints]]
+  text = "Abhidharma"
+  page = "/shedra"
+  anchor = "abhidharma"
+[[searchHints]]
+  text = "Abbots"
+  page = "/abbots"
+[[searchHints]]
+  text = "PhD"
+  page = "/tibetan-studies"
+[[searchHints]]
+  text = "Sanskrit"
+  page = "/languages"

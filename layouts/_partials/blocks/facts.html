@@ -1,0 +1,4 @@
+{{- /* Practical facts at a glance. items: [{term, text}] */ -}}
+<section class="li-paper li-practical {{ .cls }}" aria-label="{{ .b.title | default (T "at_a_glance") }}"><div class="wrap">
+<dl class="li-facts-dl">{{ range .b.items }}<div><dt class="li-mono">{{ .term }}</dt><dd>{{ .text }}</dd></div>{{ end }}</dl>
+</div></section>

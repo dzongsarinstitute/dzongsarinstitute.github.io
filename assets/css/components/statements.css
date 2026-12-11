@@ -1,0 +1,52 @@
+/* Aim */
+.li-statement {
+  font-family:var(--serif);
+  margin:0;
+  color:var(--paper);
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+.li-aim-lead {
+  font-size:clamp(28px,2.9vw,40px);
+  line-height:1.22;
+  text-indent:2.2em;
+  max-width:26ch;
+}
+.li-aim-rest {
+  font-size:clamp(19px,1.75vw,26px);
+  line-height:1.45;
+  color:rgba(246,240,230,.86);
+  max-width:42ch;
+}
+.li-statement .w {
+  opacity:.62;
+  transition:opacity var(--li-mid) var(--li-ease);
+}
+.li-statement .w.lit { opacity:1; }
+/* Prayer */
+.li-prayer { text-align:center; }
+.li-prayer .li-label { margin-bottom:28px; }
+.li-pbo {
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  font-size:clamp(24px,2.6vw,38px);
+  line-height:1.7;
+  margin:0 0 28px;
+  color:var(--paper);
+}
+.li-pen {
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:clamp(19px,1.7vw,24px);
+  color:var(--saffron);
+  margin:0 0 18px;
+}
+.li-by { color:rgba(246,240,230,.6); }
+@media (max-width:900px) {
+  .li-aim-lead { text-indent:1.4em; }
+}

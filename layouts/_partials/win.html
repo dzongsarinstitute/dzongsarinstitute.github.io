@@ -1,0 +1,3 @@
+{{- /* A photograph that opens when first seen (galleries). dict: src, alt, pos, class, page. */ -}}
+<figure class="pic li-pic{{ with .class }} {{ . }}{{ end }}" data-reveal><span class="pic-in">{{ partial "img.html" (dict "src" .src "alt" .alt "pos" .pos "page" .page) }}</span></figure>
+{{- /**/ -}}

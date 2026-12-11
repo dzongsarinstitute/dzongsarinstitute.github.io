@@ -1,0 +1,144 @@
+/* Tabs and posts */
+.post-meta {
+  display:flex;
+  gap:12px;
+  font-size:12.5px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  font-weight:600;
+}
+.post-meta .cat { color:var(--coral-ink); }
+.post-meta time { color:var(--ink-2); }
+.soon {
+  border:1px dashed var(--line);
+  border-radius:4px;
+  padding:36px 24px;
+  display:grid;
+  justify-items:center;
+  gap:12px;
+  text-align:center;
+  color:var(--ink-2);
+  background:var(--leaf);
+}
+.soon .logo {
+  width:48px;
+  height:48px;
+  opacity:.45;
+}
+/* PDF posts and posting screen */
+.pdfcard {
+  display:grid;
+  grid-template-columns:64px 1fr;
+  gap:20px;
+  align-items:start;
+  background:var(--leaf);
+  padding:24px 26px;
+  text-decoration:none;
+  box-shadow:0 18px 40px -26px rgba(64,31,29,.4);
+  border-left:3px solid var(--coral);
+}
+.pdf-ic {
+  width:56px;
+  height:56px;
+  color:var(--coral-ink);
+}
+.pdfcard h3 {
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:26px;
+  line-height:1.15;
+  margin:6px 0 4px;
+}
+.pdfcard .who {
+  font-size:14px;
+  font-weight:600;
+  color:var(--saffron-ink);
+}
+.pdfcard p {
+  color:var(--ink-2);
+  font-size:15.5px;
+}
+.pdfcard .more {
+  display:inline-flex;
+  gap:10px;
+  align-items:center;
+  font-weight:600;
+  font-size:14.5px;
+  color:var(--coral-ink);
+  margin-top:10px;
+}
+.pdfcard:hover h3 { color:var(--coral-ink); }
+.post-meta span:not(.cat) { color:var(--ink-2); }
+/* Lists: editorial rows, the date in a narrow rail */
+.li-posts { border-top:1px solid var(--li-rule); }
+.li-post {
+  display:grid;
+  grid-template-columns:150px minmax(0,1fr) minmax(0,280px);
+  gap:clamp(20px,3vw,44px);
+  align-items:start;
+  padding:clamp(22px,2.6vw,34px) 0;
+  border-bottom:1px solid var(--li-rule);
+  color:inherit;
+  text-decoration:none;
+}
+.li-post-meta {
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  margin:6px 0 0;
+  color:var(--ink-2);
+}
+.li-post-meta span { color:var(--coral-ink); }
+.li-post h3 {
+  margin:0 0 8px;
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(24px,2.2vw,32px);
+  line-height:1.15;
+  color:var(--maroon);
+  transition:color var(--li-fast);
+}
+.li-post p {
+  margin:0 0 12px;
+  max-width:56ch;
+  color:var(--ink-2);
+}
+.li-post .more {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  color:var(--coral-ink);
+  font-size:14.5px;
+}
+.li-post-img {
+  overflow:hidden;
+  aspect-ratio:3/2;
+  background:#D9D0C3;
+}
+.li-post-img img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform 1.2s var(--li-ease);
+}
+.li-post:hover h3 { color:var(--coral-ink); }
+.li-post:hover .li-post-img img { transform:scale(1.04); }
+.li-post:focus-visible {
+  outline:2px solid var(--coral);
+  outline-offset:4px;
+}
+@media (max-width:900px) {
+  .li-post {
+    grid-template-columns:minmax(0,1fr);
+    gap:10px;
+  }
+  .li-post-meta {
+    flex-direction:row;
+    gap:12px;
+    margin:0;
+  }
+  .li-post-img { order:-1; }
+}
+
+/* the "Downloads" label above a list */
+.docs-label { margin-bottom: 14px; }

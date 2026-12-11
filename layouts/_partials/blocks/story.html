@@ -1,0 +1,18 @@
+{{- /* Chapters with a route at the left that follows the reader (History, The three Khyentses).
+       chapters: [{id, title, when (shown in the route), label, rows: […]}]
+       or, for a life: [{id, title, when, label, portrait: {src, pos}, tibetan, dates, text}] */ -}}
+{{- $page := .page -}}
+{{- $links := "" }}{{ range .b.chapters }}{{ $links = printf "%s<li><a href=\"#%s\" data-chap=\"%s\"><span class=\"li-mono\">%s</span><b>%s</b></a></li>" $links .id .id (htmlEscape (print .when)) (htmlEscape .title) }}{{ end -}}
+<section class="li-paper li-story {{ .cls }}"><div class="wrap li-story-grid">
+<aside class="li-index"><nav class="li-route" aria-label="{{ T "chapters" }}" data-route><span class="li-rail" aria-hidden="true"><span class="li-fill"></span></span><ol>{{ $links | safeHTML }}</ol></nav></aside>
+<div class="li-chapters">
+<details class="li-contents"><summary class="li-mono">{{ T "contents" }}</summary><ol>{{ $links | safeHTML }}</ol></details>
+{{- range $i, $c := .b.chapters }}
+{{- if $c.portrait }}
+<section class="li-chap li-life" id="{{ $c.id }}" aria-labelledby="{{ $c.id }}-h"><p class="li-mono li-label">{{ $c.label }}</p>
+<div class="li-life-grid">{{ partial "win.html" (dict "src" $c.portrait.src "alt" $c.title "pos" $c.portrait.pos "class" "li-portrait" "page" $page) }}<div class="li-life-txt"><h2 class="li-h2" id="{{ $c.id }}-h">{{ $c.title }}</h2>{{ if and $c.tibetan (ne site.Language.Lang "bo") }}<span class="tib li-bo">{{ $c.tibetan }}</span>{{ end }}<span class="li-mono li-dates">{{ $c.dates }}</span>{{ $c.text | $page.RenderString (dict "display" "block") }}</div></div></section>
+{{- else }}
+<section class="li-chap" id="{{ $c.id }}" aria-labelledby="{{ $c.id }}-h"><p class="li-mono li-label">{{ $c.label | default (T "chapter" (dict "n" (add $i 1))) }}</p><h2 class="li-h2" id="{{ $c.id }}-h">{{ $c.title }}</h2>{{ partial "rows.html" (dict "rows" $c.rows "page" $page) }}</section>
+{{- end }}
+{{- end }}
+</div></div></section>

@@ -1,0 +1,13 @@
+{{- /* Finds a photo by name: first next to the page (page bundle), then in assets/images/.
+       "nios-exam" and "nios-exam.jpg" both work. Stops the build with a clear message if it is missing. */ -}}
+{{- $src := .src -}}
+{{- $r := "" -}}
+{{- with .page -}}
+  {{- $r = or (.Resources.Get $src) (.Resources.GetMatch (printf "%s.*" $src)) -}}
+{{- end -}}
+{{- if not $r -}}{{- $r = or (resources.Get (printf "images/%s" $src)) (resources.GetMatch (printf "images/%s.*" $src)) -}}{{- end -}}
+{{- if not $r -}}
+  {{- $where := "" -}}{{- with .page -}}{{- with .File -}}{{- $where = printf " (used in content/%s)" .Path -}}{{- end -}}{{- end -}}
+  {{- errorf "Photo %q not found%s. Put it in assets/images/ (shared photos) or in the page's own folder." $src $where -}}
+{{- end -}}
+{{- return $r -}}

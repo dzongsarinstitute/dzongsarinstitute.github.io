@@ -1,0 +1,5 @@
+<div class="panel" id="searchPanel" aria-hidden="true" role="dialog" aria-label="{{ T "search" }}"><div class="wrap"><div class="panel-top"><svg class="logo" width="42" height="42" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo"/></svg><button class="close" type="button" data-close>{{ T "close" }} <span aria-hidden="true">✕</span></button></div>
+<div class="search-box"><label for="siteSearch">{{ T "search_label" }}</label><input class="search-input" id="siteSearch" type="search" placeholder="{{ T "search_placeholder" }}" autocomplete="off"><ul class="s-results" id="siteResults"></ul></div></div>
+<template id="searchHint"><li class="s-empty">{{ T "search_try" }}
+{{- range $i, $h := site.Params.searchHints }}{{ $p := site.GetPage $h.page | default ((index hugo.Sites 0).GetPage $h.page) }}{{ with $p }}{{ if $i }},{{ end }} <a href="{{ .RelPermalink }}{{ with $h.anchor }}#{{ . }}{{ end }}">{{ $h.text }}</a>{{ end }}{{ end -}}
+</li></template></div>

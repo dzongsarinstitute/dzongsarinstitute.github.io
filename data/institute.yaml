@@ -1,0 +1,26 @@
+# Words shown on more than one page (the homepage and "Our aim").
+# Translatable values are maps: one line per language code (en, bo, zh). English is used where one is missing.
+
+aim:
+  tibetan: དམིགས་ཡུལ།
+  lead:
+    en: The aim of Dzongsar Institute is to bring an end to all the suffering of the world.
+  rest:
+    en: Towards this, it seeks to be a place that produces teachers who can do such work. As a training ground for Buddhist teachers, it gives them the best training from every side, so that they have the skilful means for every kind of situation and activity.
+
+prayer:
+  label_tibetan: སྨོན་ལམ།
+  tibetan:
+    - བདག་ནི་སྐྱེ་བ་ཐམས་ཅད་དུ། །
+    - བསྟན་པའི་ཁུར་ཆེན་འཁུར་བར་ཤོག །
+    - ཁུར་ཆེན་འཁུར་བར་མ་ནུས་ཀྱང་། །
+    - བསྟན་པ་ཉམས་ཀྱིས་དོགས་པ་ཡིས། །
+    - སེམས་ཁྲལ་ཙམ་ཡང་འབྱུང་བར་ཤོག །
+  translation:
+    en:
+      - May I, in each and every lifetime,
+      - Bear the weight of buddhadharma
+      - And if I cannot, may I at least
+      - Fear its decline.
+  author:
+    en: Dolpopa

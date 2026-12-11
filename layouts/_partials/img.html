@@ -1,0 +1,13 @@
+{{- /* A responsive photograph. dict: src, alt, pos (object-position, default "50% 50%"), lazy (default true),
+       sizes (default half the screen on desktop), page (to find photos in a page bundle), class.
+       Hugo makes WebP copies at 640, 960, 1400 and up to 2000 px wide; the browser picks the right one. */ -}}
+{{- $r := partial "image-resource.html" . -}}
+{{- $sizes := .sizes | default "(max-width: 900px) 100vw, 50vw" -}}
+{{- $set := slice -}}
+{{- range slice 640 960 1400 -}}
+  {{- if lt . $r.Width -}}{{- $set = $set | append (printf "%s %dw" ($r.Resize (printf "%dx webp" .)).RelPermalink .) -}}{{- end -}}
+{{- end -}}
+{{- $big := $r.Resize (printf "%dx webp" (cond (gt $r.Width 2000) 2000 $r.Width)) -}}
+{{- $set = $set | append (printf "%s %dw" $big.RelPermalink $big.Width) -}}
+<img src="{{ $big.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="{{ $sizes }}" width="{{ $big.Width }}" height="{{ $big.Height }}" alt="{{ .alt }}" style="object-position:{{ .pos | default "50% 50%" | safeCSS }}"{{ if ne .lazy false }} loading="lazy"{{ end }} decoding="async"{{ with .class }} class="{{ . }}"{{ end }}>
+{{- /**/ -}}

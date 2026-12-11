@@ -1,0 +1,57 @@
+# The six great subjects of the Shedra and their texts (the homepage ring and the Shedra page).
+# name, title and author may be a plain value (all languages) or a map per language, e.g. {en: …, zh: …}.
+# leaf = the short Tibetan titles, as written on a pecha leaf.
+
+- id: madhyamaka
+  tibetan: དབུ་མ།
+  name: Madhyamaka
+  leaf: རྩ་ཤེར། བཞི་བརྒྱ་པ། འཇུག་པ།
+  texts:
+    - {author: Nāgārjuna, title: Root Wisdom}
+    - {author: Āryadeva, title: Four Hundred}
+    - {author: Candrakīrti, title: Entering the Middle Way}
+
+- id: pramana
+  tibetan: ཚད་མ།
+  name: Pramāṇa
+  leaf: ཚད་མ་མདོ། རྣམ་འགྲེལ། རྣམ་ངེས། རིགས་གཏེར།
+  texts:
+    - {author: Dignāga, title: Compendium of Valid Cognition}
+    - {author: Dharmakīrti, title: Commentary on Valid Cognition}
+    - {author: Dharmakīrti, title: Ascertainment of Valid Cognition}
+    - {author: Sakya Paṇḍita, title: Treasury of Reasoning}
+
+- id: vinaya
+  tibetan: འདུལ་བ།
+  name: Vinaya
+  leaf: སོར་མདོ། མདོ་རྩ།
+  texts:
+    - {title: Prātimokṣa Sūtra}
+    - {author: Guṇaprabha, title: Vinaya Root Sūtra}
+
+- id: abhidharma
+  tibetan: མངོན་པ།
+  name: Abhidharma
+  leaf: མངོན་པ་གོང་འོག
+  texts:
+    - {author: Asaṅga, title: Compendium of Abhidharma (upper)}
+    - {author: Vasubandhu, title: Treasury of Abhidharma (lower)}
+
+- id: paramita
+  tibetan: ཕར་ཕྱིན།
+  name: Pāramitā
+  leaf: མདོ་སྡེ་རྒྱན། མངོན་རྟོགས་རྒྱན། རྒྱུད་བླ་མ། ཆོས་ཉིད་རྣམ་འབྱེད། དབུས་མཐའ། སྤྱོད་འཇུག
+  texts:
+    - {author: Maitreya, title: Ornament of the Mahāyāna Sūtras}
+    - {author: Maitreya, title: Ornament of Clear Realization}
+    - {author: Maitreya, title: Sublime Continuum}
+    - {author: Maitreya, title: Distinguishing Dharma and Dharmatā}
+    - {author: Maitreya, title: Distinguishing the Middle and the Extremes}
+    - {author: Śāntideva, title: Bodhicaryāvatāra}
+
+- id: trisamvara
+  tibetan: སྡོམ་གསུམ།
+  name: Trisaṃvara
+  leaf: སྡོམ་གསུམ་རབ་དབྱེ།
+  texts:
+    - {author: Sakya Paṇḍita, title: Differentiation of the Three Vows}

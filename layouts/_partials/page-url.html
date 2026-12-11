@@ -1,0 +1,6 @@
+{{- /* URL of a page path such as "/admissions" or "/shedra#vinaya" in the current language, else in English. */ -}}
+{{- $path := . -}}{{- $frag := "" -}}
+{{- with findRESubmatch `^([^#]*)(#.*)?$` . 1 -}}{{- $path = index (index . 0) 1 -}}{{- $frag = index (index . 0) 2 -}}{{- end -}}
+{{- $p := site.GetPage $path | default ((index hugo.Sites 0).GetPage $path) -}}
+{{- if not $p -}}{{- errorf "Link to %q: no such page." . -}}{{- end -}}
+{{- return (printf "%s%s" $p.RelPermalink $frag) -}}

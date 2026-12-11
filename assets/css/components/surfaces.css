@@ -1,0 +1,140 @@
+.band { position:relative; }
+.dark {
+  background:var(--maroon);
+  color:var(--on-dark);
+}
+.paper-bg { background:var(--paper) var(--paper-tex); }
+.dark .label { color:var(--saffron); }
+.dark .lead { color:var(--on-dark-2); }
+.dark .muted { color:var(--on-dark-2); }
+.dark .arrow { color:var(--coral); }
+.dark .note { color:var(--on-dark-2); }
+.band { padding-block:clamp(72px,10vw,140px); }
+/* Paper sections: thin rules and a faint dot grid, like ruled paper */
+.li-paper {
+  position:relative;
+  padding-block:clamp(64px,7.5vw,112px);
+  background:var(--paper);
+  background-image:radial-gradient(rgba(74,31,28,.09) 1px,transparent 1.2px);
+  background-size:24px 24px;
+}
+.li-paper::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(var(--paper),rgba(246,240,230,.55) 18%,rgba(246,240,230,.55) 82%,var(--paper));
+}
+.li-paper>.wrap { position:relative; }
+/* Lamp sections: night maroon; a pattern shows only where the lamp falls */
+.li-lamp {
+  position:relative;
+  overflow:hidden;
+  color:var(--paper);
+  padding-block:clamp(72px,8.5vw,128px);
+  --lx:50%;
+  --ly:40%;
+}
+.li-lamp::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background-image:linear-gradient(rgba(246,240,230,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(246,240,230,.05) 1px,transparent 1px);
+  background-size:56px 56px;
+}
+.li-lamp::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+.li-lamp>.wrap {
+  position:relative;
+  z-index:1;
+}
+.li-lamp .li-label { color:var(--saffron); }
+.li-lamp .li-head h2 { color:var(--paper); }
+.li-lamp .li-head h2 em { color:var(--saffron); }
+/* cards catch the lamp on their edges */
+.li-card {
+  position:relative;
+  --cx:-999px;
+  --cy:-999px;
+  background:rgba(246,240,230,.035);
+  border-radius:10px;
+  isolation:isolate;
+}
+.li-card::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  padding:1px;
+  pointer-events:none;
+  background:radial-gradient(260px circle at var(--cx) var(--cy),rgba(255,190,110,.75),rgba(246,240,230,.12) 45%,rgba(246,240,230,.08));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+}
+.li-card::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  z-index:-1;
+  background:radial-gradient(320px circle at var(--cx) var(--cy),rgba(232,170,90,.10),transparent 60%);
+}
+/* Numbers: on paper, in ink */
+.li-paper .li-card {
+  background:none;
+  border-radius:0;
+}
+.li-paper .li-card::before,
+.li-paper .li-card::after {
+  content:none;
+}
+.li-lamp .li-sechead .li-h2,
+.li-lamp .li-h2 {
+  color:var(--paper);
+}
+.li-lamp .li-sechead .li-intro { color:rgba(246,240,230,.8); }
+.band.li-lamp { background:var(--li-night); }
+.band.li-paper+.band.li-paper { padding-top:0; }
+.li-sheet-edge {
+  position:absolute;
+  left:8%;
+  right:8%;
+  top:0;
+  height:1px;
+  z-index:1;
+  pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(232,180,110,.7),transparent);
+}
+.li-sheet-edge::after {
+  content:"";
+  position:absolute;
+  left:20%;
+  right:20%;
+  top:-30px;
+  height:60px;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(232,170,90,.18),transparent 70%);
+}
+/* The lamp, finished: a broad diffuse field with a quieter local highlight; the room has depth */
+.li-lamp {
+  --bx:50%;
+  --by:30%;
+  background:radial-gradient(120% 90% at 50% 0%,#4A1D14 0%,var(--li-night) 55%,#26100B 100%);
+}
+.li-lamp::before {
+  -webkit-mask:radial-gradient(640px 460px at var(--bx) var(--by),#000 0%,transparent 72%);
+  mask:radial-gradient(640px 460px at var(--bx) var(--by),#000 0%,transparent 72%);
+}
+.li-lamp::after {
+  background:
+  radial-gradient(260px circle at var(--lx) var(--ly),rgba(255,206,140,.20),transparent 70%),
+  radial-gradient(900px 620px at var(--bx) var(--by),rgba(232,165,90,.17),rgba(201,161,90,.05) 45%,transparent 72%);
+}
+.li-day [data-tone].li-paper { background-color:transparent; }
+.li-day [data-tone].li-paper::before { content:none; }

@@ -1,0 +1,88 @@
+# Tibetan interface words (menus, buttons, labels). Same keys as i18n/en.yaml; a missing key falls back to English.
+# REVIEW NEEDED: translated by Claude (December 2026), not yet checked by a Tibetan editor.
+# Terms the Institute already uses were kept: དམིགས་ཡུལ། (aim), སྨོན་ལམ། (prayer), གསར་འགྱུར། (news),
+# འབྲེལ་གཏུག (contact), ཞིབ་འཇུག (research), མཁན་རབས། (abbots).
+
+skip: ནང་དོན་ལ་ཐད་ཀར་འགྲོ།
+brand_home: རྫོང་སར་བཤད་གྲྭ། གཙོ་ངོས།
+nav_main: དཀར་ཆག་གཙོ་བོ།
+language: སྐད་ཡིག
+lang_available: ཡོད།
+lang_missing: གྲ་སྒྲིག་བྱེད་བཞིན་པ།
+search: འཚོལ་ཞིབ།
+search_label: བཤད་གྲྭའི་ནང་འཚོལ་ཞིབ།
+search_placeholder: དབུ་མ། མཁན་རབས། ལོ་རྒྱུས།…
+search_try: "དཔེར་ན།"
+search_none: "“{q}” རྙེད་མ་བྱུང་།"
+menu: དཀར་ཆག
+close: ཁ་རྒྱག
+menu_institute: བཤད་གྲྭ།
+menu_study: སློབ་སྦྱོང་།
+menu_research: ཞིབ་འཇུག
+menu_explore: གཞན།
+menu_research_news: ཞིབ་འཇུག་དང་གསར་འགྱུར།
+
+contact_to_come: ཁ་པར་དང་གློག་འཕྲིན། ལས་ཁུངས་ཀྱི་དུས་ཚོད་བཅས་ལས་ཁུངས་ནས་འཇུག་རྒྱུ་ཡིན།
+contact_page: འབྲེལ་གཏུག
+address: ཁ་བྱང་།
+phone: ཁ་པར།
+email: གློག་འཕྲིན།
+hours: ལས་ཁུངས་ཀྱི་དུས་ཚོད།
+open_in_maps: ས་ཁྲའི་ནང་ལྟ།
+
+home: གཙོ་ངོས།
+breadcrumb: ལམ་སྟོན།
+introduction: ངོ་སྤྲོད།
+chapters: ལེའུ།
+contents: དཀར་ཆག
+chapter: ལེའུ། {{ .n }}
+our_aim: དམིགས་ཡུལ།
+our_prayer: སྨོན་ལམ།
+prayer_aria: བཤད་གྲྭའི་སྨོན་ལམ།
+at_a_glance: མདོར་བསྡུས།
+read_more: མུ་མཐུད་གཟིགས།
+next: "རྗེས་མ།"
+all_in: "{{ .title }} ཚང་མ།"
+photo_prev: པར་སྔ་མ།
+photo_next: པར་རྗེས་མ།
+slide_n_of: "{{ .total }} ལས་ {{ .n }}"
+subject_texts:
+  one: "གཞུང་ {n}"
+  other: "གཞུང་ {n}"
+
+date_format_day: 2006-01-02
+date_format_month: 2006-01
+
+filter_year: ལོ།
+filter_cat: རིགས།
+filter_lang: སྐད་ཡིག
+filter_type: རྣམ་པ།
+filter_all: ཚང་མ།
+filter_count_all: "{noun} ཚང་མ་ {n}"
+filter_count_some: "{n} ལས་ {x} སྟོན་ཡོད།"
+filter_empty: འདེམས་ཚད་འདི་དང་མཐུན་པ་མེད།
+filter_show_all: ཚང་མ་སྟོན།
+noun_posts: གསར་འགྱུར།
+noun_articles: རྩོམ་ཡིག
+noun_items: ཡིག་ཆ།
+type_article: རྩོམ་ཡིག
+
+read_or_download: ཀློག་པའམ་ཕབ་ལེན།
+pdf_download: PDF ཕབ་ལེན།
+pdf_prev: ཤོག་ངོས་སྔ་མ།
+pdf_next: ཤོག་ངོས་རྗེས་མ།
+pdf_loading: ཕབ་ལེན་བྱེད་བཞིན་པ།…
+pdf_page: "ཤོག་ངོས་ {total} ལས་ {n}"
+pdf_pages:
+  one: "ཤོག་ངོས་ {{ . }}"
+  other: "ཤོག་ངོས་ {{ . }}"
+pdf_no_viewer: འདིར་ཀློག་ཆས་ཕབ་མ་ཐུབ། ཕབ་ལེན་གནང་རོགས།
+pdf_fail: PDF འདིར་སྟོན་མ་ཐུབ། ཕབ་ལེན་གནང་རོགས།
+pdf_page_fail: ཤོག་ངོས་འདི་སྟོན་མ་ཐུབ། ཕབ་ལེན་གནང་རོགས།
+
+not_found_title: ཤོག་ངོས་མ་རྙེད།
+not_found_text: ཤོག་ངོས་འདི་གནས་སྤོས་པའམ་ཡང་ན་མེད།
+
+auto_note_full: ཤོག་ངོས་འདི་འཕྲུལ་ཆས་ཀྱིས་བསྒྱུར་ཡོད་ཅིང་། ད་དུང་ཞིབ་དག་བྱས་མེད།
+auto_note_partial: ཤོག་ངོས་འདིའི་ནང་དོན་ནི་བཤད་གྲྭའི་བོད་ཡིག་མ་ཡིག་ཡིན། ཁ་བྱང་དང་པར་གྱི་འགྲེལ་བཤད་འགའ་ཤས་འཕྲུལ་ཆས་ཀྱིས་བསྒྱུར་ཡོད་ཅིང་ད་དུང་ཞིབ་དག་བྱས་མེད།
+untranslated_home: གཙོ་ངོས་འདི་ད་དུང་བོད་ཡིག་ཏུ་བསྒྱུར་མེད་པས་དབྱིན་ཡིག་ཐོག་སྟོན་ཡོད།

@@ -1,0 +1,3 @@
+{{- $f := .Resources.Get .Params.pdf -}}
+{{- if not $f }}{{ errorf "PDF %q not found next to content/%s" .Params.pdf .File.Path }}{{ end -}}
+{{- return (dict "file" $f "size" (printf "%.1f MB" (div (float (len $f.Content)) 1048576))) -}}

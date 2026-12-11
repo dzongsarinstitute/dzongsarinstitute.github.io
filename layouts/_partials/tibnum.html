@@ -1,0 +1,4 @@
+{{- /* A number in Tibetan numerals: 12 → ༡༢ */ -}}
+{{- $d := dict "0" "༠" "1" "༡" "2" "༢" "3" "༣" "4" "༤" "5" "༥" "6" "༦" "7" "༧" "8" "༨" "9" "༩" -}}
+{{- $out := "" -}}{{- range split (print .) "" -}}{{- $out = printf "%s%s" $out (index $d .) -}}{{- end -}}
+{{- return $out -}}

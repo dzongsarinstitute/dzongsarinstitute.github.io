@@ -1,50 +1,34 @@
-theme = "blowfish"
-baseURL = "https://dzongsarinstitute.org.in/"
-
-defaultContentLanguage = "bo"
-defaultContentLanguageInSubdir = true
-
+# Core settings. Languages, menus and site-wide values live in the other files in this folder.
+baseURL = "https://dzongsarinstitute.org/"
+title = "Dzongsar Institute"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = true   # every language has its own folder: /en/, /bo/, /zh/
+disableKinds = ["taxonomy", "term", "rss"]
 enableRobotsTXT = true
-summaryLength = 0
-buildDrafts = false
-buildFuture = true
-enableEmoji = true
+timeZone = "Asia/Kolkata"
 
-[pagination]
-  pagerSize = 50
-
-[imaging]
-  anchor = 'Center'
-
-[taxonomies]
-  tag = "tags"
-  category = "categories"
-
-[sitemap]
-  changefreq = 'weekly'
-  filename = 'sitemap.xml'
-  priority = 0.5
+[module.hugoVersion]
+  min = "0.161.0"
+  extended = true
 
 [outputs]
-  home = ["HTML", "RSS", "JSON"]
+  home = ["html", "json"]   # json = the search index of each language (layouts/home.json)
 
-[markup]
-  [markup.goldmark]
-    [markup.goldmark.renderer]
-      unsafe = true
+[markup.goldmark.renderer]
+  unsafe = true   # allow small bits of HTML in Markdown, e.g. <span class="tib">…</span>
+[markup.goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false   # a photo on its own line becomes a figure (layouts/_markup/render-image.html)
 
-[related]
-  threshold = 0
-  toLower = false
+[imaging]
+  quality = 80
+  resampleFilter = "CatmullRom"
+  [imaging.exif]
+    disableDate = true
+    disableLatLong = true
+    includeFields = ""
 
-  [[related.indices]]
-    name = "tags"
-    weight = 100
+[sitemap]
+  changeFreq = "monthly"
 
-  [[related.indices]]
-    name = "categories"
-    weight = 100
-
-  [[related.indices]]
-    name = "date"
-    weight = 10
+[build]
+  noJSConfigInAssets = true   # do not write assets/jsconfig.json

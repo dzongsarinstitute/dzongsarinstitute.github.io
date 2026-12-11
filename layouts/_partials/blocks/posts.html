@@ -1,0 +1,8 @@
+{{- /* The list of this section's posts (News & Events), newest first, with filters by type and year. */ -}}
+{{- $items := .page.RegularPages -}}
+{{- $rows := slice }}{{ range $items }}{{ $rows = $rows | append (dict "cat" (.Params.category | default "") "year" (print .Date.Year)) }}{{ end -}}
+<section class="band paper-bg li-paper {{ .cls }}"><div class="wrap">
+{{- partial "filter-bar.html" (dict "rows" $rows "facets" (slice "cat" "year") "target" "newsList" "noun" (T "noun_posts")) -}}
+<div class="li-posts" id="newsList">{{ range $items }}{{ partial "post-card.html" . }}{{ end }}</div>
+{{- with .b.soon }}<div class="mt-l">{{ partial "soon.html" . }}</div>{{ end }}
+</div></section>

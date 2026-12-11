@@ -1,24 +1,8 @@
-# Hugo build output
-site/public/
-site/resources/
+# Built site and Hugo's caches (made again by every build)
+/public/
+/resources/
 .hugo_build.lock
 
-# Python
-__pycache__/
-*.pyc
-.venv/
-venv/
-
-# Build
-public/
-
-# OS
+# Local files
 .DS_Store
-
-# Editor
-.vscode/
-.idea/
-
-# Don't ship the raw scrape — keep locally for re-runs
-# (comment out if you want to commit it)
-# scrape/
+.claude/settings.local.json

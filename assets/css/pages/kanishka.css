@@ -1,0 +1,175 @@
+/* Kanishka School */
+.kvision {
+  display:grid;
+  grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
+  gap:32px 64px;
+  align-items:end;
+}
+.kvision .label {
+  color:var(--coral-ink);
+  margin-bottom:12px;
+}
+.kquote {
+  margin:0;
+  border-left:2px solid var(--coral);
+  padding:6px 0 6px 22px;
+}
+.kquote p {
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:clamp(30px,3.4vw,46px);
+  line-height:1.1;
+  color:var(--maroon);
+}
+.kquote span { color:var(--ink-2); }
+.kfacts {
+  display:grid;
+  grid-template-columns:minmax(110px,auto) 1fr;
+  gap:12px 28px;
+  margin:14px 0 0;
+}
+.kfacts dt {
+  font-size:12.5px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  font-weight:600;
+  color:var(--coral-ink);
+  padding-top:3px;
+}
+.kfacts dd {
+  margin:0;
+  font-size:16.5px;
+}
+.kfacts.small dd { font-size:15px; }
+.kcommit {
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));
+  gap:20px;
+}
+.kcommit .cn {
+  color:var(--coral-ink);
+  font-size:24px;
+}
+.kcommit h3 {
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:24px;
+  line-height:1.15;
+  margin:6px 0 8px;
+}
+.kcommit p {
+  color:var(--ink-2);
+  font-size:15.5px;
+}
+.kthree {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:28px;
+  border-top:1px solid var(--rule-dark);
+  padding-top:28px;
+}
+.kthree b {
+  display:block;
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(26px,2.6vw,34px);
+}
+.kthree span {
+  font-size:12.5px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--saffron);
+  font-weight:600;
+}
+.kthree p {
+  color:var(--on-dark-2);
+  margin-top:8px;
+}
+.kflow {
+  margin-top:36px;
+  font-size:18px;
+  color:var(--on-dark-2);
+}
+.kflow strong {
+  color:var(--coral);
+  font-weight:600;
+}
+@media (max-width:760px) {
+  .kthree { grid-template-columns:1fr; }
+  .kvision { grid-template-columns:1fr; }
+}
+.kprogs {
+  display:flex;
+  flex-direction:column;
+  gap:clamp(40px,5vw,64px);
+}
+.kprog {
+  display:grid;
+  grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
+  gap:24px 48px;
+  align-items:center;
+}
+.kprog:nth-child(even) .pic { order:2; }
+.kn {
+  font-size:28px;
+  color:var(--coral-ink);
+}
+.ktag {
+  font-size:12.5px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  font-weight:600;
+  color:var(--saffron-ink);
+  margin-top:4px;
+}
+.kprog h3 {
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(28px,3vw,40px);
+  line-height:1.05;
+  margin:4px 0 8px;
+}
+.kline {
+  font-size:18px;
+  margin-bottom:10px;
+}
+.kitems {
+  color:var(--ink-2);
+  font-size:15px;
+}
+@media (max-width:760px) {
+  .kprog { grid-template-columns:1fr; }
+  .kprog:nth-child(even) .pic { order:0; }
+}
+.kinner {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));
+  gap:24px;
+}
+.kinner h3 {
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:24px;
+  margin:16px 0 4px;
+}
+.kinner p {
+  font-size:16px;
+  color:var(--ink);
+}
+.kcontact {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));
+  gap:28px;
+}
+.kcontact .label { color:var(--saffron); }
+.kcontact p { margin-top:6px; }
+main.kanishka { --accent:var(--saffron); }
+main.kanishka .pic-in { border-radius:12px; }
+main.kanishka .label { color:var(--saffron-ink); }
+.kn,
+.cn {
+  display:none;
+}
