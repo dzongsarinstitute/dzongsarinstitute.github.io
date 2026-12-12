@@ -102,6 +102,9 @@ Publications & downloads.
 **Change words on a page**: edit that page's `index.<lang>.md` (front matter or text). Words that appear on several
 pages (the aim, the prayer, the six subjects) are in `data/`; the address and contact details in
 `config/_default/params.toml` (`phone`, `email`, `hours`; once filled, the "to come" notes disappear).
+The same file holds `gtm` (the Google Tag Manager container, loaded only after a visitor accepts the consent popup)
+and `registration` (the society's registration line in the footer). If tracking changes (another tag in GTM, a new
+embed), update `content/privacy/index.en.md` to match.
 
 **Add a photo to the library**: copy it into `assets/images/` with a short lowercase name (`tara-puja.jpg`).
 

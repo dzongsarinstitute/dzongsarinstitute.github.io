@@ -11,6 +11,10 @@ description = "Dzongsar Khyentse Chökyi Lodrö Institute, a monastic college at
 # Shown in English at the foot of every page, in every language: Google for Nonprofits checks it against the record.
 registration = "Dzongsar Khyentse Chokyi Lodro Institute is a society registered under the Societies Registration Act, 1860 (Act XXI of 1860) and the H.P. Amendment Act, 1973, by the Registrar of Societies, Himachal Pradesh, at Shimla on 9 August 2005. Registration No. 286/2005."
 
+# Google Tag Manager container. It loads only after a visitor accepts in the consent popup
+# (_partials/consent.html, assets/js/modules/consent.js). Empty = no popup and no tracking.
+gtm = "GTM-KG64TPJM"
+
 # Social sharing picture (a photo name from assets/images, without .jpg) and its description.
 ogImage = "og"
 ogImageAlt = "Monks walking in a long line towards the main temple of Dzongsar Institute"

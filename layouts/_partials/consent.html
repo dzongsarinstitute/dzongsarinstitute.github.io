@@ -1,0 +1,9 @@
+{{- /* Consent popup for Google Analytics (site.Params.gtm). Hidden until consent.js finds no choice yet; the footer's
+       "Cookie settings" opens it again. Decline is as easy as Accept: nothing is loaded from Google before Accept. */ -}}
+{{- with site.Params.gtm }}
+{{- $privacy := site.GetPage "/privacy" | default ((index hugo.Sites 0).GetPage "/privacy") }}
+<div class="consent" id="consent" role="dialog" aria-labelledby="consent-title" aria-describedby="consent-text" data-gtm="{{ . }}" hidden>
+<p><b id="consent-title">{{ T "consent_title" }}</b> <span id="consent-text">{{ T "consent_text" }}</span> <a href="{{ $privacy.RelPermalink }}">{{ T "privacy" }}</a></p>
+<div class="btns"><button type="button" class="btn btn-line" data-consent="denied">{{ T "consent_decline" }}</button><button type="button" class="btn btn-line" data-consent="granted">{{ T "consent_accept" }}</button></div>
+</div>
+{{- end }}

@@ -103,6 +103,12 @@ Every page except the homepage is made by `layouts/all.html`:
 4. Without `blocks:`, the page shows its Markdown text (`body`), preceded by its PDF if it has `pdf:`.
 5. **Footer** (`_partials/footer.html`): deep maroon under the fret band; name, address, the footer menu, the
    society's registration (`registration` in `params.toml`, in English on every language), ©, languages.
+6. **Consent popup** (`_partials/consent.html`, `js/modules/consent.js`, styles in `footer.css`): a white card at the
+   foot of the screen asking whether Google Analytics may run, with Decline and Accept drawn alike. Google Tag Manager
+   (`gtm` in `params.toml`) loads only after Accept; the choice is kept in localStorage (`dz-consent`). The footer's
+   Privacy link and Cookie settings button sit beside ©; Cookie settings reopens the popup. Declining after accepting
+   withdraws consent, reloads, and deletes the `_ga` cookies. What the site records is explained on `/privacy/`:
+   change that page whenever the tracking changes.
 
 Common front matter:
 
@@ -211,7 +217,7 @@ bundles and minifies them (`css.Build`, plain CSS with native nesting allowed, n
 | File | What it styles |
 |---|---|
 | `base/fonts.css`, `base/tokens.css`, `base/base.css` | fonts, tokens, plain elements, shared typography (`.wrap`, `.label`, `.li-mono`, `.li-label`, `.li-h2`, `.prose`, `.tib`) |
-| `components/header.css`, `panels.css`, `footer.css` | header, dropdowns, language list; menu and search panels; footer |
+| `components/header.css`, `panels.css`, `footer.css` | header, dropdowns, language list; menu and search panels; footer and consent popup |
 | `components/buttons.css` | `.btn` (`btn-coral` = maroon, `btn-line`, `btn-ink`), `.arrow` links |
 | `components/surfaces.css` | paper (`.li-paper`), robe (`.li-lamp`, with the fret band), `.li-card`, `.band` |
 | `components/opening.css` | openings, the held opening and the sheet, the full-screen scene |

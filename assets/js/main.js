@@ -10,7 +10,8 @@ import filters from './modules/filters.js';
 import carousel from './modules/carousel.js';
 import pdf from './modules/pdf.js';
 import home from './modules/home.js';
+import consent from './modules/consent.js';
 
-[home, header, search, transitions, stage, reveal, route, filters, carousel, pdf].forEach((init) => {
+[consent, home, header, search, transitions, stage, reveal, route, filters, carousel, pdf].forEach((init) => {
   try { init(); } catch (e) { console.error(e); }   // one broken part never stops the others
 });
