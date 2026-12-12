@@ -6,8 +6,6 @@ skip: Skip to content
 brand_home: Dzongsar Institute, home
 nav_main: Main
 language: Language
-lang_available: Available
-lang_missing: In preparation
 search: Search
 search_label: Search the Institute
 search_placeholder: Madhyamaka, abbots, PhD, Sanskrit…
@@ -35,7 +33,6 @@ home: Home
 breadcrumb: Breadcrumb
 introduction: Introduction
 chapters: Chapters
-contents: Contents
 chapter: Chapter {{ .n }}
 our_aim: Our aim
 our_prayer: Our prayer
@@ -47,9 +44,6 @@ all_in: All {{ .title }}
 photo_prev: Previous photograph
 photo_next: Next photograph
 slide_n_of: "{{ .n }} of {{ .total }}"
-subject_texts:
-  one: "{n} text"
-  other: "{n} texts"
 
 # Dates (Go layout: 2 = day, January = month, 2006 = year)
 date_format_day: 2 January 2006

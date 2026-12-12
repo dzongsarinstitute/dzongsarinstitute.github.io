@@ -6,7 +6,7 @@
 <section class="li-paper li-story {{ .cls }}"><div class="wrap li-story-grid">
 <aside class="li-index"><nav class="li-route" aria-label="{{ T "chapters" }}" data-route><span class="li-rail" aria-hidden="true"><span class="li-fill"></span></span><ol>{{ $links | safeHTML }}</ol></nav></aside>
 <div class="li-chapters">
-<details class="li-contents"><summary class="li-mono">{{ T "contents" }}</summary><ol>{{ $links | safeHTML }}</ol></details>
+<nav class="li-chips" aria-label="{{ T "chapters" }}"><ol>{{ $links | safeHTML }}</ol></nav>
 {{- range $i, $c := .b.chapters }}
 {{- if $c.portrait }}
 <section class="li-chap li-life" id="{{ $c.id }}" aria-labelledby="{{ $c.id }}-h"><p class="li-mono li-label">{{ $c.label }}</p>

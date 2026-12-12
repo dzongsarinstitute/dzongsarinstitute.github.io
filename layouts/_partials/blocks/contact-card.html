@@ -1,3 +1,3 @@
-{{- /* A contact box under the lamp. label, title, lines (address lines), details: [{label, lines}] */ -}}
-<section class="band dark li-lamp {{ .cls }}" data-lamp><div class="wrap kcontact"><div><p class="label">{{ .b.label }}</p><h2 class="h-m">{{ .b.title }}</h2><p class="muted">{{ range $j, $l := .b.lines }}{{ if $j }}<br>{{ end }}{{ $l }}{{ end }}</p></div>
+{{- /* A contact box on robe maroon. label, title, lines (address lines), details: [{label, lines}] */ -}}
+<section class="band dark li-lamp {{ .cls }}"><div class="wrap kcontact"><div><p class="label">{{ .b.label }}</p><h2 class="h-m">{{ .b.title }}</h2><p class="muted">{{ range $j, $l := .b.lines }}{{ if $j }}<br>{{ end }}{{ $l }}{{ end }}</p></div>
 <div>{{ range $i, $d := .b.details }}<p class="label{{ if $i }} mt-s{{ end }}">{{ .label }}</p><p>{{ range $j, $l := .lines }}{{ if $j }}<br>{{ end }}{{ $l }}{{ end }}</p>{{ end }}</div></div></section>

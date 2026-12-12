@@ -2,7 +2,7 @@
 .chapters3 {
   display:flex;
   flex-direction:column;
-  gap:clamp(56px,7vw,96px);
+  gap:var(--gap-section);
 }
 .chapter3 {
   display:grid;
@@ -29,7 +29,11 @@
   color:var(--ink-2);
   font-size:18px;
 }
-.ch-txt p { font-size:17px; }
+.ch-txt p {
+  font-family:var(--read);
+  font-size:clamp(17px,1.4vw,19px);
+  line-height:1.65;
+}
 @media (max-width:860px) {
   .chapter3 { grid-template-columns:1fr; }
   .chapter3.flip > .pic { order:0; }

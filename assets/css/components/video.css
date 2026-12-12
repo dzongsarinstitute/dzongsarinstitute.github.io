@@ -1,0 +1,24 @@
+/* Videos (blocks/video.html): upright reels from Facebook, one under another on phones, side by side when there is room */
+.li-vids {
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-wrap:wrap;
+  gap:24px;
+}
+.li-vid {
+  flex:0 1 320px;
+  aspect-ratio:320/568;
+  max-width:100%;
+  background:var(--indigo);
+}
+.li-vid iframe {
+  display:block;
+  width:100%;
+  height:100%;
+  border:0;
+}
+@media (max-width:759px) {
+  .li-vids { justify-content:center; }
+}

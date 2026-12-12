@@ -7,7 +7,7 @@
   margin-bottom:24px;
 }
 .pdfview {
-  background:#2a1d1a;
+  background:var(--indigo);
   border-radius:4px;
   overflow:hidden;
 }

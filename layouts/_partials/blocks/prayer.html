@@ -1,7 +1,7 @@
-{{- /* The Institute's prayer by Dolpopa, under a still lamp (text in data/institute.yaml). */ -}}
+{{- /* The Institute's prayer by Dolpopa, on night indigo (text in data/institute.yaml). */ -}}
 {{- $pr := hugo.Data.institute.prayer -}}
-<section class="li-lamp li-prayer {{ .cls }}" data-lamp data-still aria-label="{{ T "prayer_aria" }}"><div class="wrap">
-<p class="li-mono li-label">{{ partial "label.html" (dict "text" (T "our_prayer") "tib" $pr.label_tibetan "first" "text") }}</p>
+<section class="li-lamp li-prayer {{ .cls }}" aria-label="{{ T "prayer_aria" }}"><div class="wrap">
+<p class="li-mono li-label">{{ partial "label.html" (dict "text" (T "our_prayer") "tib" $pr.label_tibetan "first" "tib") }}</p>
 <p class="li-pbo tib">{{ range $pr.tibetan }}<span>{{ . }}</span>{{ end }}</p>
 {{- if ne site.Language.Lang "bo" }}<p class="li-pen">{{ range partial "tr.html" $pr.translation }}<span>{{ . }}</span>{{ end }}</p>{{ end }}
 <p class="li-mono li-by">{{ partial "tr.html" $pr.author }}</p></div></section>

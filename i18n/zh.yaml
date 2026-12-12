@@ -6,8 +6,6 @@ skip: 跳至內容
 brand_home: 宗薩佛學院首頁
 nav_main: 主選單
 language: 語言
-lang_available: 已有
-lang_missing: 準備中
 search: 搜尋
 search_label: 搜尋佛學院網站
 search_placeholder: 中觀、校長、博士、梵文…
@@ -33,7 +31,6 @@ home: 首頁
 breadcrumb: 導覽路徑
 introduction: 簡介
 chapters: 章節
-contents: 目錄
 chapter: 第 {{ .n }} 章
 our_aim: 我們的宗旨
 our_prayer: 祈願文
@@ -45,9 +42,6 @@ all_in: "全部{{ .title }}"
 photo_prev: 上一張照片
 photo_next: 下一張照片
 slide_n_of: "第 {{ .n }} 張，共 {{ .total }} 張"
-subject_texts:
-  one: "{n} 部論典"
-  other: "{n} 部論典"
 
 date_format_day: 2006年1月2日
 date_format_month: 2006年1月

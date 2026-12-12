@@ -7,7 +7,8 @@
 #
 # main   = header dropdowns and the full-screen menu
 #          params.image = the photo shown in the full-screen menu (a name from assets/images)
-#          params.desktop = false hides an entry from the header bar (it stays in the full-screen menu)
+#          params.desktop = false hides an entry from the header bar (it then shows only in the phone menu;
+#          wide screens have no Menu button, so use it only for pages linked elsewhere, e.g. in the footer)
 # footer = the footer columns
 
 [[main]]
@@ -125,9 +126,22 @@
 
 [[main]]
   identifier = "life"
-  pageRef = "/life"
+  name = "Life"
   weight = 4
-  params = { image = "scene" }
+
+[[main]]
+  identifier = "monastic-life"
+  parent = "life"
+  pageRef = "/monastic-life"
+  weight = 1
+  params = { image = "procession" }
+
+[[main]]
+  identifier = "academic-life"
+  parent = "life"
+  pageRef = "/life"
+  weight = 2
+  params = { image = "class-3" }
 
 [[main]]
   identifier = "news"
@@ -139,7 +153,7 @@
   identifier = "contact"
   pageRef = "/contact"
   weight = 6
-  params = { image = "roofs-mountains", desktop = false }
+  params = { image = "roofs-mountains" }
 
 # ---------------------------------------------------------------- footer
 
@@ -243,13 +257,19 @@
   weight = 3
 
 [[footer]]
-  identifier = "life"
+  identifier = "monastic-life"
+  parent = "research-news"
+  pageRef = "/monastic-life"
+  weight = 4
+
+[[footer]]
+  identifier = "academic-life"
   parent = "research-news"
   pageRef = "/life"
-  weight = 4
+  weight = 5
 
 [[footer]]
   identifier = "news"
   parent = "research-news"
   pageRef = "/news"
-  weight = 5
+  weight = 6

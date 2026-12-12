@@ -2,7 +2,7 @@
 .car-sec {
   position:relative;
   background:var(--paper);
-  padding-block:clamp(56px,7vw,104px) clamp(40px,5vw,72px);
+  padding-block:var(--gap-section);
   --band:var(--maroon);
 }
 .car-sec.car-alt { --band:var(--saffron); }
@@ -14,20 +14,29 @@
   flex-wrap:wrap;
   margin-bottom:clamp(24px,3vw,40px);
 }
-.car-head .h-l {
-  margin:6px 0 0;
-  color:var(--maroon);
+.car-head { align-items:flex-end; }
+.car-head-txt { max-width:640px; }
+.car-head-txt .li-h2 { margin-bottom:0; }
+.car-names {
+  margin-top:6px;
+  font-size:15px;
+  color:var(--saffron-ink);
 }
-.car-head .label .tib { font-size:19px; }
+.car-lead {
+  margin-top:14px;
+  font-family:var(--read);
+  font-size:clamp(17px,1.4vw,19px);
+  line-height:1.6;
+}
 .car-ctl {
   display:flex;
   align-items:center;
   gap:14px;
 }
 .car-btn {
-  width:52px;
-  height:52px;
-  border-radius:50%;
+  width:48px;
+  height:48px;
+  border-radius:3px;
   border:1px solid var(--maroon);
   background:var(--paper);
   color:var(--maroon);
@@ -134,7 +143,7 @@
 .car-on .car-slide:not(.on) { filter:saturate(.75) brightness(.92); }
 .car-on .car-slide.on { cursor:default; }
 .car-on .car-slide img {
-  box-shadow:0 26px 50px -28px rgba(40,15,10,.65);
+  box-shadow:0 26px 50px -28px rgba(17,20,32,.65);
   -webkit-user-drag:none;
 }
 .car-on .car-slide figcaption { display:none; }

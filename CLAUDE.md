@@ -2,7 +2,7 @@
 
 The website of Dzongsar Khyentse Chökyi Lodrö Institute (རྫོང་སར་བཤད་གྲྭ་ཆོས་ཀྱི་བློ་གྲོས།), Chauntra, Himachal Pradesh,
 published at https://dzongsarinstitute.org. It is a Hugo site in three languages (English, Tibetan, Chinese) with the
-Institute's own "Lamp and ink" design. Write in British English.
+Institute's own "Robe and knot" design. Write in British English.
 
 ## 1. First, ask who you are working with
 
@@ -44,9 +44,10 @@ i18n/               interface words (menus, buttons, labels) per language: en.ya
 config/_default/    hugo.toml (core), languages.toml, menus.toml (navigation), params.toml (address, contact)
 assets/images/      the shared photo library (originals); Hugo makes the web copies
 assets/css/         the design, as plain CSS files bundled by Hugo (main.css lists them in cascade order)
-assets/js/          main.js and its modules, bundled by Hugo; vendor/ holds GSAP, Lenis and PDF.js
+assets/js/          main.js and its modules, bundled by Hugo; vendor/ holds PDF.js
 layouts/            HTML templates: all.html (every page), home.html, _partials/blocks/ (one file per block type)
-static/             files copied as they are: fonts, favicon, CNAME
+static/             files copied as they are: fonts, icons (favicon.ico, favicon.svg, apple-touch-icon.png), CNAME;
+                    never put files in public/ (generated, not published)
 scripts/            serve.sh (preview), publish.sh (publish)
 docs/               style-guide.md (design system and every block), prototype-comparison.md
 ```
@@ -104,6 +105,10 @@ pages (the aim, the prayer, the six subjects) are in `data/`; the address and co
 
 **Add a photo to the library**: copy it into `assets/images/` with a short lowercase name (`tara-puja.jpg`).
 
+**Add a video from Facebook**: in the page's `blocks:` add a `video` block with
+`items: [{facebook: https://www.facebook.com/reel/…/, title: What it shows}]` (copy the one in `content/life/index.en.md`).
+Facebook shows it only if the video's owner allows embedding; check the page in the preview.
+
 **Translate a page**: copy `index.en.md` to `index.bo.md` or `index.zh.md` and translate every text value; keep `src`,
 `id`, `href` and other technical fields as they are. Follow the translation rule in section 3.
 
@@ -119,10 +124,11 @@ files are saved. Drafts (`draft: true`) are shown in the preview only.
 
 ## 6. Save and publish
 
-Publishing = commit the changes, then `./scripts/publish.sh`, which refuses uncommitted work, checks the build,
-pushes to GitHub and adds a dated version tag (`v2026.12.11`, then `v2026.12.11.2`, …). GitHub publishes every tag
+Publishing = commit the changes, then `./scripts/publish.sh`, which refuses uncommitted work or a copy that is
+behind GitHub (fix: `git pull --rebase`), stops if nothing is new since the last version, checks the build, pushes to
+GitHub and adds a dated version tag (`v2026.12.11`, then `v2026.12.11.2`, …). GitHub publishes every tag
 (`.github/workflows/deploy.yml`); the site is live about two minutes later. To bring back an earlier version:
-`./scripts/publish.sh --redeploy v2026.12.01`.
+`./scripts/publish.sh --redeploy v2026.12.01` (it asks first; `--yes` skips the question).
 
 **Who it is recorded under.** Commits and tags must carry the name and email of the person you are working with,
 from their own git configuration, so the history shows who changed and published what. Never commit or tag under

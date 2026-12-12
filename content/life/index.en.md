@@ -1,10 +1,9 @@
 ---
-title: Life at Dzongsar
-linkTitle: Life
-tibetan: ཉིན་རེའི་འཚོ་བ།
+title: Academic life
+tagline: Study, debate, examinations, departments
 intro: Photographs of study, debate, examination and the work of the departments, with what each one shows.
-description: Photographs of study, debate, examinations and the departments at Dzongsar Institute.
-keywords: photos photographs debate class library clinic
+description: Photographs of study, debate, examinations and the departments at Dzongsar Institute, and videos.
+keywords: photos photographs debate class library clinic video
 image:
   src: scene
   alt: Monks walking along the path to the main temple
@@ -52,4 +51,14 @@ blocks:
       - {src: dks-craft, caption: A student with paper craft}
       - {src: dks-tailoring, caption: A tailoring club}
       - {src: dks-serving, caption: Serving a meal}
+  - type: video
+    title: Videos
+    lead: From the Institute’s Facebook page.
+    items:
+      - {facebook: "https://www.facebook.com/reel/2691635194567617/", title: A video from the Institute’s Facebook page}
+      - {facebook: "https://www.facebook.com/reel/1645131437206600/", title: A video from the Institute’s Facebook page}
+      - {facebook: "https://www.facebook.com/reel/2992116451149853/", title: A video from the Institute’s Facebook page}
+      - {facebook: "https://www.facebook.com/reel/2129836537841255/", title: A video from the Institute’s Facebook page}
+      - {facebook: "https://www.facebook.com/reel/1540889200394042/", title: A video from the Institute’s Facebook page}
+    link: {href: "https://www.facebook.com/DzongsarChokyiLodroInstitute/", text: Dzongsar Institute on Facebook}
 ---

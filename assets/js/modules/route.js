@@ -1,10 +1,11 @@
-// Reading aids that follow the scroll: the chapter route at the left of a story ([data-route]),
-// and the ink line down a timeline whose years fill as it passes ([data-inkline]).
+// Reading aids that follow the scroll: the chapter route at the left of a story ([data-route]) and, on phones, its
+// row of chapter chips; and the line down a timeline whose years fill as it passes ([data-inkline]).
 import { $$, onScroll } from '../lib/env.js';
 
 export default function route() {
   $$('[data-route]').forEach((nav) => {
     const links = $$('a[data-chap]', nav), rail = nav.querySelector('.li-rail'), fill = nav.querySelector('.li-fill');
+    const chips = $$('.li-chips a[data-chap]', nav.closest('.li-story') || document);
     const chaps = links.map((a) => document.getElementById(a.dataset.chap));
     if (!chaps.length || chaps.some((c) => !c)) return;
     const end = chaps[chaps.length - 1].parentNode;
@@ -18,6 +19,7 @@ export default function route() {
       }
       fill.style.setProperty('--p', Math.max(0, p).toFixed(4));
       links.forEach((a, i) => { a.classList.toggle('past', i < cur); if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      chips.forEach((a, i) => { if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     });
   });
 

@@ -58,12 +58,13 @@ h4 {
 }
 /* Type scale: 13 / 16.5 / 19 / 24 / 32 / 46 / 68 */
 .label {
+  margin:0 0 10px;
   font-family:var(--sans);
   font-size:12.5px;
-  letter-spacing:.16em;
+  letter-spacing:.08em;
   text-transform:uppercase;
   font-weight:600;
-  color:var(--coral-ink);
+  color:var(--saffron-ink);
 }
 .label .tib {
   font-size:15px;
@@ -75,16 +76,30 @@ h4 {
 .h-l {
   font-family:var(--serif);
   font-weight:400;
-  letter-spacing:-.008em;
+  color:var(--maroon);
 }
 .h-m {
   font-family:var(--serif);
   font-weight:400;
-  font-size:clamp(25px,2.4vw,32px);
-  line-height:1.15;
+  font-size:clamp(24px,2.4vw,32px);
+  line-height:1.2;
+  color:var(--maroon);
+}
+/* A boxed card (cards, Kanishka columns, the address): the same tile as the homepage subjects */
+.block {
+  padding:20px 22px 22px;
+  background:var(--paper);
+  border:1px solid var(--rule);
+  border-top:2px solid var(--saffron-line);
+}
+.block h3 { color:var(--maroon); }
+.dark .block {
+  background:rgba(255,255,255,.04);
+  border-color:rgba(221,183,105,.35);
+  border-top-color:var(--saffron);
 }
 .lead {
-  font-family:var(--serif);
+  font-family:var(--read);
   font-size:clamp(18px,1.5vw,21px);
   line-height:1.5;
   color:var(--ink-2);
@@ -94,7 +109,7 @@ h4 {
 .small { font-size:14px; }
 .logo {
   display:block;
-  fill:var(--coral);
+  fill:var(--maroon);
 }
 /* Prose and misc */
 .prose p {
@@ -111,17 +126,17 @@ h4 {
 .prose blockquote {
   margin:0 0 1.2em;
   padding:4px 0 4px 20px;
-  border-left:2px solid var(--coral);
+  border-left:2px solid var(--saffron-line);
   font-family:var(--serif);
   font-size:24px;
   line-height:1.35;
 }
 .narrow { max-width:860px; }
 .note {
-  font-size:13.5px;
+  font-size:14.5px;
   color:var(--ink-2);
-  border-left:2px solid var(--saffron);
-  padding:6px 0 6px 14px;
+  background:var(--paper-2);
+  padding:12px 16px;
   max-width:70ch;
 }
 /* Quiet page change */
@@ -138,8 +153,8 @@ main { animation:pageIn .6s var(--ease) both; }
 @media(max-width:820px){.fo-row{grid-template-columns:1fr;gap:10px}.fo-note{border-left:0;border-top:1px solid var(--saffron);padding:10px 0 0}}
 @media(prefers-reduced-motion:reduce){.pic-in img{transition:none}}
 .h-l {
-  font-size:clamp(36px,4.6vw,72px);
-  line-height:1.02;
+  font-size:var(--fs-h2);
+  line-height:1.12;
 }
 /* links: the underline draws */
 .prose a {
@@ -151,31 +166,45 @@ main { animation:pageIn .6s var(--ease) both; }
 main.li-main { background:var(--paper); }
 .li-mono {
   font-family:var(--li-mono);
-  font-size:12px;
+  font-size:12.5px;
+  font-weight:600;
   letter-spacing:.08em;
   text-transform:uppercase;
 }
 .li-label {
   margin:0 0 14px;
-  color:var(--coral-ink);
+  color:var(--saffron-ink);
+}
+/* every section label opens with the endless knot, in the label's own colour */
+.label::before,
+.li-label::before {
+  content:"";
+  display:inline-block;
+  width:21px;
+  height:18px;
+  margin-right:10px;
+  vertical-align:-4px;
+  background:currentColor;
+  -webkit-mask:var(--knot) center/contain no-repeat;
+  mask:var(--knot) center/contain no-repeat;
 }
 /* a little wider than the frame, to cover the gentle movement */
 main.li-main { animation:none; }
 .li-h2 {
-  margin:0 0 clamp(24px,3vw,40px);
+  margin:0 0 var(--gap-head);
   font-family:var(--serif);
   font-weight:400;
-  font-size:clamp(32px,3.4vw,50px);
-  line-height:1.05;
+  font-size:var(--fs-h2);
+  line-height:1.12;
   color:var(--maroon);
 }
 /* Section headings and old bands on the inner pages */
-.li-sechead { margin-bottom:clamp(28px,3.5vw,48px); }
+.li-sechead { margin-bottom:var(--gap-head); }
 .li-sechead .li-h2 { margin-bottom:0; }
 /* Clean-up across the inner pages: reading type for prose; ornamental numerals removed */
 .li-main .prose p,
 .li-main .prose li {
-  font-family:var(--serif);
+  font-family:var(--read);
   font-size:clamp(18px,1.4vw,20.5px);
   line-height:1.7;
   color:var(--ink);
@@ -183,7 +212,8 @@ main.li-main { animation:none; }
 .li-main .prose h2 {
   font-family:var(--serif);
   font-weight:400;
-  font-size:clamp(30px,3vw,44px);
+  font-size:var(--fs-h2);
+  line-height:1.12;
   color:var(--maroon);
 }
 /* Lighter drawing: the sections carry the paper, so the generated paper noise behind them is not drawn */

@@ -3,8 +3,9 @@
   display:inline-flex;
   align-items:center;
   gap:12px;
-  padding:13px 22px;
-  border-radius:999px;
+  min-height:48px;
+  padding:0 22px;
+  border-radius:3px;
   text-decoration:none;
   font-weight:600;
   font-size:15px;
@@ -14,19 +15,16 @@
 .btn svg { transition:transform .4s var(--ease); }
 .btn:hover svg { transform:translateX(4px); }
 .btn-coral {
-  background:var(--coral);
-  color:#2A0E08;
+  background:var(--maroon);
+  color:var(--on-dark);
 }
-.btn-coral:hover {
-  background:var(--paper);
-  color:var(--maroon);
-}
+.btn-coral:hover { background:var(--maroon-deep); }
 .btn-ink {
   background:var(--maroon);
   color:var(--on-dark);
 }
-.btn-ink:hover { background:var(--charcoal); }
-.btn-line { border:1px solid currentColor; }
+.btn-ink:hover { background:var(--maroon-deep); }
+.btn-line { border:1.5px solid currentColor; }
 .btns {
   display:flex;
   flex-wrap:wrap;
@@ -36,9 +34,13 @@
   display:inline-flex;
   align-items:center;
   gap:10px;
+  min-height:44px;
   font-weight:600;
-  text-decoration:none;
-  color:var(--coral-ink);
+  text-decoration:underline;
+  text-decoration-color:var(--saffron-line);
+  text-decoration-thickness:1.5px;
+  text-underline-offset:6px;
+  color:var(--maroon);
 }
 .arrow svg {
   transition:transform .4s var(--ease);

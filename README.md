@@ -3,7 +3,7 @@
 The website of Dzongsar Khyentse Chökyi Lodrö Institute, Chauntra: https://dzongsarinstitute.org
 
 Built with [Hugo](https://gohugo.io) from plain files: each page is a Markdown file in `content/`, in English
-(`index.en.md`), Tibetan (`index.bo.md`) and Chinese (`index.zh.md`). The design is the Institute's "Lamp and ink"
+(`index.en.md`), Tibetan (`index.bo.md`) and Chinese (`index.zh.md`). The design is the Institute's "Robe and knot"
 design, described in [docs/style-guide.md](docs/style-guide.md).
 
 The easiest way to work on it is with Claude Code: open this folder and ask (for example "add this Word file as a
@@ -36,7 +36,8 @@ git add -A && git commit -m "What changed"
 ./scripts/publish.sh
 ```
 
-The script checks that everything is committed and that the site builds, asks for confirmation, then pushes and
+The script checks that everything is committed, that you have the latest changes from GitHub (if not, it tells you
+to run `git pull --rebase`) and that the site builds, asks for confirmation, then pushes and
 adds a dated version tag (`v2026.12.11`). GitHub publishes every version tag automatically
 (`.github/workflows/deploy.yml`); the new version is live within a couple of minutes. To put an earlier version back
 online: `./scripts/publish.sh --redeploy v2026.12.01`.

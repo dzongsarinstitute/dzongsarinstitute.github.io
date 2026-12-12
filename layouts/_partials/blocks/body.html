@@ -8,6 +8,6 @@
 {{- if $post }}
   {{- $next := false }}{{ $seen := false }}
   {{- range $p.CurrentSection.RegularPages }}{{ if and $seen (not $next) }}{{ $next = . }}{{ end }}{{ if eq .RelPermalink $p.RelPermalink }}{{ $seen = true }}{{ end }}{{ end }}
-<p class="mt-l">{{ with $next }}{{ partial "arrow.html" (dict "url" .RelPermalink "text" (printf "%s %s" (T "next") .Title)) }}{{ else }}{{ partial "arrow.html" (dict "url" $p.Parent.RelPermalink "text" (T "all_in" (dict "title" (lower $p.Parent.Title)))) }}{{ end }}</p>
+<p class="mt-l">{{ with $next }}{{ partial "arrow.html" (dict "href" .Permalink "text" (printf "%s %s" (T "next") .Title)) }}{{ else }}{{ partial "arrow.html" (dict "href" $p.Parent.Permalink "text" (T "all_in" (dict "title" (lower $p.Parent.Title)))) }}{{ end }}</p>
 {{- end }}
 </div></section>

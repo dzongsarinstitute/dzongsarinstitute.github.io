@@ -3,7 +3,7 @@ title: Dzongsar Institute
 description: Dzongsar Khyentse Chökyi Lodrö Institute, a monastic college at Chauntra, Himachal Pradesh, India.
 
 # The homepage is built by layouts/home.html. Its words are below, section by section.
-# Words between *asterisks* in a title are set in the accent colour.
+# Words between *asterisks* in a title are set in the accent colour (robe maroon).
 scene:
   label: Chauntra, Himachal Pradesh
   photo:
@@ -11,11 +11,9 @@ scene:
     alt: Monks walking in a long line towards the main temple of Dzongsar Institute, under prayer flags
     pos: 50% 55%
   intro: A Shedra in the lineage of Khamje Shedra, where monks study the great Indian treatises and train to teach.
-  ink: train to teach          # these words, inside intro, are underlined in ink
   buttons:
     - {text: The six great subjects, href: /shedra, style: coral}
     - {text: Admissions, href: /admissions, style: line}
-  caption: Monks walking to the main temple, Chauntra
 
 walk:
   label: Walking in
@@ -27,24 +25,23 @@ walk:
       pos: 50% 50%
       title: Study
       caption: Monks studying at long desks in a classroom
-      detail: {src: class-1, caption: A teacher leading a class}
     - src: debate
       pos: 45% 40%
       title: Debate
       caption: Debate in the courtyard
-      detail: {src: debate-night, caption: Debate before an audience at night}
     - {src: library, pos: 50% 50%, title: The library, caption: Shelves of the Tashi Gomang Library with a reader at the table}
 
 subjects:
   aria: The six great subjects
   label: The heart of the Shedra
+  tibetan: གཞུང་ཆེན་དྲུག
   title: Six great subjects, *one reality*
-  lead: Six subjects around one centre. Each of the eighteen dots is one of the great Indian treatises studied at the Shedra; choose a subject to see its texts.
-  choose: Choose a subject
+  lead: Eighteen great Indian treatises, studied in six subjects.
 
 journey:
   aria: From Kham to Chauntra
   label: History
+  tibetan: ལོ་རྒྱུས།
   title: From Kham *to Chauntra*
   years:
     - {year: 1917, place: "Khamje Shedra, Kham"}
@@ -57,7 +54,6 @@ journey:
 
 programmes:
   aria: Where the study continues
-  tabs_aria: Programmes
   label: Beyond the Shedra
   title: Where the study *continues*
   items:

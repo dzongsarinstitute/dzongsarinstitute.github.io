@@ -5,10 +5,7 @@
   gap:32px 64px;
   align-items:end;
 }
-.kvision .label {
-  color:var(--coral-ink);
-  margin-bottom:12px;
-}
+.kvision .label { margin-bottom:12px; }
 .kquote {
   margin:0;
   border-left:2px solid var(--coral);
@@ -56,8 +53,8 @@
 .kcommit h3 {
   font-family:var(--serif);
   font-weight:400;
-  font-size:24px;
-  line-height:1.15;
+  font-size:var(--fs-h3);
+  line-height:1.2;
   margin:6px 0 8px;
 }
 .kcommit p {
@@ -128,11 +125,12 @@
 .kprog h3 {
   font-family:var(--serif);
   font-weight:400;
-  font-size:clamp(28px,3vw,40px);
-  line-height:1.05;
+  font-size:clamp(24px,2.6vw,34px);
+  line-height:1.15;
   margin:4px 0 8px;
 }
 .kline {
+  font-family:var(--read);
   font-size:18px;
   margin-bottom:10px;
 }
@@ -152,7 +150,7 @@
 .kinner h3 {
   font-family:var(--serif);
   font-weight:400;
-  font-size:24px;
+  font-size:var(--fs-h3);
   margin:16px 0 4px;
 }
 .kinner p {
@@ -167,7 +165,7 @@
 .kcontact .label { color:var(--saffron); }
 .kcontact p { margin-top:6px; }
 main.kanishka { --accent:var(--saffron); }
-main.kanishka .pic-in { border-radius:12px; }
+main.kanishka .pic-in { border-radius:3px; }
 main.kanishka .label { color:var(--saffron-ink); }
 .kn,
 .cn {

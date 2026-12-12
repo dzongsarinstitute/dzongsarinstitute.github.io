@@ -1,87 +1,97 @@
-{{- /* The homepage. Its words are in content/_index.<lang>.md; the aim and prayer in data/institute.yaml;
-       the six subjects in data/subjects.yaml. The light moves from midday to night as the visitor scrolls
-       (each section's data-tone), so keep the sections in this order. */ -}}
+{{- /* The homepage. Its words are in content/_index.<lang>.md (scene, subjects, walk, programmes, journey, place,
+       night); the aim and prayer in data/institute.yaml; the six subjects in data/subjects.yaml; the latest three
+       posts from News & Events. On wide screens the opening holds still while the news rises over it. */ -}}
 {{ define "main" }}
 {{- $p := . -}}
 {{- /* A language without its own _index.<lang>.md shows the English words until it is translated. */ -}}
 {{- $hp := cond (isset .Params "scene") . (index hugo.Sites 0).Home -}}
 {{- $s := $hp.Params.scene -}}
-{{- $aim := hugo.Data.institute.aim -}}
+{{- $bo := eq site.Language.Lang "bo" -}}
 <div class="li-stage">
-<section class="li-scene" aria-label="{{ T "introduction" }}">
-<figure class="li-scene-pic" data-scenepic>{{ partial "img.html" (dict "src" $s.photo.src "alt" $s.photo.alt "pos" $s.photo.pos "lazy" false "sizes" "100vw") }}</figure>
-<div class="li-scene-shade" aria-hidden="true"></div>
-<div class="wrap li-scene-in">
-<div class="li-panel">
-<div class="li-scene-name"><p class="li-mono li-label">{{ $s.label }}</p>
-<h1 class="li-title"><span class="tib">{{ site.Params.nameTibetan }}</span><span class="li-en">{{ site.Params.name }}</span></h1></div>
-{{- $intro := $s.intro | htmlEscape -}}
-{{- with $s.ink }}{{ $intro = replace $intro (htmlEscape .) (printf "<span class=\"li-ink\" data-ink>%s%s</span>" (htmlEscape .) (partial "icons/ink-underline.html")) }}{{ end }}
-<div class="li-scene-foot">{{ if ne $hp . }}<p class="auto-note" lang="{{ site.Language.Locale }}">{{ T "untranslated_home" }}</p>{{ end }}<p class="li-sub"{{ if ne $hp . }} lang="en"{{ end }}>{{ $intro | safeHTML }}</p>
-<div class="btns">{{ range $s.buttons }}<a class="btn {{ if eq .style "line" }}btn-line li-line{{ else }}btn-coral{{ end }}" href="{{ partial "page-url.html" .href }}">{{ .text }}{{ if ne .style "line" }} {{ partial "icons/arrow.html" }}{{ end }}</a>{{ end }}</div></div>
-</div>
-<p class="li-mono li-scene-cap">{{ $s.caption }}</p>
-</div>
+<section class="li-hero li-hold" aria-label="{{ T "introduction" }}">
+<figure class="li-hero-pic">{{ partial "img.html" (dict "src" $s.photo.src "alt" $s.photo.alt "pos" $s.photo.pos "lazy" false "sizes" "100vw") }}</figure>
+<div class="wrap li-hero-in"><div class="li-hero-card">
+<p class="li-mono li-label">{{ $s.label }}</p>
+<h1 class="li-hero-title"><span class="tib">{{ site.Params.nameTibetan }}</span><span class="li-en">{{ site.Params.name }}</span></h1>
+{{- if ne $hp . }}<p class="auto-note" lang="{{ site.Language.Locale }}">{{ T "untranslated_home" }}</p>{{ end }}
+<p class="li-hero-intro"{{ if ne $hp . }} lang="en"{{ end }}>{{ $s.intro }}</p>
+<div class="btns">{{ range $s.buttons }}<a class="btn {{ if eq .style "line" }}btn-line li-line{{ else }}btn-coral{{ end }}" href="{{ partial "page-url.html" .href }}">{{ .text }}{{ if ne .style "line" }} {{ partial "icons/arrow.html" }}{{ end }}</a>{{ end }}</div>
+</div></div>
 </section>
-{{ partial "blocks/aim.html" (dict "page" . "cls" "li-sheet") }}
-</div>
 
-{{- with $hp.Params.walk }}
-<section class="li-walk" aria-label="{{ .aria }}" data-walkin><div class="li-walk-stage">
-{{- range $i, $w := .places }}{{ $pos := split ($w.pos | default "50% 50%") " " }}<figure class="li-walk-pic" data-i="{{ $i }}" style="--ox:{{ index $pos 0 | safeCSS }};--oy:{{ index $pos 1 | safeCSS }}">{{ partial "img.html" (dict "src" $w.src "alt" $w.caption "pos" $w.pos "sizes" "100vw") }}</figure>{{ end -}}
-<div class="li-walk-shade" aria-hidden="true"></div>
-<div class="wrap li-walk-ui"><div class="li-walk-txt">
-{{- range $i, $w := .places }}<div class="li-walk-ch{{ if eq $i 0 }} on{{ end }}" data-i="{{ $i }}"><p class="li-mono li-label">{{ $hp.Params.walk.label }} · {{ printf "%02d" (add $i 1) }}</p><h2>{{ $w.title }}</h2><p class="li-walk-cap">{{ $w.caption }}</p>
-  {{- with $w.detail }}<figure class="li-walk-det">{{ partial "img.html" (dict "src" .src "alt" .caption "sizes" "320px") }}<figcaption class="li-mono">{{ .caption }}</figcaption></figure>{{ end }}</div>{{ end -}}
+{{- with site.GetPage "/news" | default ((index hugo.Sites 0).GetPage "/news") }}
+<section class="li-paper li-news li-sheet" aria-labelledby="news-h"><div class="wrap">
+{{- if and .Params.tibetan (not $bo) }}<p class="li-mono li-label"><span class="tib">{{ .Params.tibetan }}</span></p>{{ end }}
+<h2 class="li-h2" id="news-h">{{ .Title }}</h2>
+<div class="li-ncards">{{ range first 3 .RegularPages }}{{ $post := . }}
+<a class="li-ncard" href="{{ .RelPermalink }}">{{ with .Params.image }}<span class="li-ncard-pic">{{ partial "img.html" (dict "src" .src "alt" .alt "pos" .pos "sizes" "(max-width: 760px) 80vw, 400px" "page" $post) }}</span>{{ end }}
+<span class="li-ncard-meta li-mono"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date-display.html" . }}</time>{{ with .Params.category }} · <span>{{ . }}</span>{{ end }}</span>
+<span class="li-ncard-title">{{ .Title }}</span>{{ with .Description }}<span class="li-ncard-text">{{ . }}</span>{{ end }}</a>{{ end }}
 </div>
-<nav class="li-walk-pills" aria-label="{{ .nav_aria }}">{{ range $i, $w := .places }}<button type="button" class="li-pill{{ if eq $i 0 }} on{{ end }}" data-i="{{ $i }}"><span class="li-mono">{{ printf "%02d" (add $i 1) }}</span>{{ $w.title }}</button>{{ end }}</nav></div>
+<p class="mt-m">{{ partial "arrow.html" (dict "href" "/news" "text" (T "all_in" (dict "title" .Title))) }}</p>
 </div></section>
 {{- end }}
+</div>
+
+{{ partial "blocks/aim.html" (dict "page" . "cls" "li-aim-home") }}
 
 {{- with $hp.Params.subjects }}
-{{- $ring := slice }}{{ range hugo.Data.subjects }}{{ $texts := slice }}{{ range .texts }}{{ $texts = $texts | append (dict "t" (partial "tr.html" .title) "a" (partial "tr.html" .author | default "")) }}{{ end }}{{ $ring = $ring | append (dict "k" .id "bo" .tibetan "en" (partial "tr.html" .name) "texts" $texts) }}{{ end }}
-<section class="li-paper li-map" data-tone="#F8F3EA" aria-label="{{ .aria }}"><div class="wrap">
-<div class="li-ringgrid"><figure class="li-inkring" data-ring="{{ $ring | jsonify }}"><svg viewBox="0 0 1000 1000" aria-hidden="true"></svg></figure>
-<div class="li-side"><div class="li-head"><p class="li-mono li-label">{{ .label }}</p><h2>{{ .title | $p.RenderString }}</h2>
-<p class="li-lead">{{ .lead }}</p></div><div class="li-subjects" role="tablist" aria-label="{{ .choose }}"></div><div class="li-texts" aria-live="polite"></div></div></div>
-</div></section>
+<section class="li-paper li-six" aria-labelledby="six-h"><div class="wrap li-six-in">
+<div class="li-six-head"><p class="li-mono li-label">{{ partial "label.html" (dict "text" .label "tib" .tibetan) }}</p><h2 class="li-h2" id="six-h">{{ .title | $p.RenderString }}</h2>
+<p class="li-lead">{{ .lead }}</p>
+{{- with site.GetPage "/shedra" | default ((index hugo.Sites 0).GetPage "/shedra") }}<p class="mt-s">{{ partial "arrow.html" (dict "href" "/shedra" "text" .Title) }}</p>{{ end }}</div>
+<ul class="li-tiles">{{ range hugo.Data.subjects }}{{ $names := slice }}{{ range .texts }}{{ $n := partial "tr.html" (.author | default .title) }}{{ if not (in $names $n) }}{{ $names = $names | append $n }}{{ end }}{{ end }}
+<li><a class="li-tile" href="{{ partial "page-url.html" (printf "/shedra#%s" .id) }}"><span class="tib">{{ .tibetan }}</span><b>{{ partial "tr.html" .name }}</b><small>{{ delimit $names ", " }}</small></a></li>{{ end }}
+</ul></div></section>
 {{- end }}
 
-{{- with $hp.Params.journey }}
-{{- $years := slice }}{{ range .years }}{{ $years = $years | append (slice (print .year) .place) }}{{ end }}
-<section class="li-paper li-journey" data-tone="#F4E9D6" aria-label="{{ .aria }}"><div class="wrap">
-<div class="li-head"><p class="li-mono li-label">{{ .label }}</p><h2>{{ .title | $p.RenderString }}</h2></div>
-<figure class="li-curve" data-curve="{{ $years | jsonify }}"><svg viewBox="0 118 1000 204" aria-hidden="true"></svg>
-<ol class="li-points">{{ range .years }}<li><b>{{ .year }}</b><span class="li-mono">{{ .place }}</span></li>{{ end }}</ol></figure>
-<p class="li-mono li-jnote">{{ .note }}</p>
-<p>{{ partial "arrow.html" .link }}</p>
+{{- with $hp.Params.walk }}{{ $n := len .places }}
+<section class="li-walk" aria-label="{{ .aria }}" data-walkin><div class="li-walk-stage">
+{{- range $i, $w := .places }}{{ $pos := split ($w.pos | default "50% 50%") " " }}
+<div class="li-walk-place" data-i="{{ $i }}">
+<figure class="li-walk-pic" style="--ox:{{ index $pos 0 | safeCSS }};--oy:{{ index $pos 1 | safeCSS }}">{{ partial "img.html" (dict "src" $w.src "alt" $w.caption "pos" $w.pos "sizes" "100vw") }}</figure>
+<div class="li-walk-ch{{ if eq $i 0 }} on{{ end }}" data-i="{{ $i }}"><div class="wrap">
+<p class="li-mono li-label">{{ $hp.Params.walk.label }} · {{ printf "%02d / %02d" (add $i 1) $n }}</p>
+<h2>{{ $w.title }}</h2><p class="li-walk-cap">{{ $w.caption }}</p>
+<span class="li-walk-bar" aria-hidden="true">{{ range seq $n }}<i{{ if le . (add $i 1) }} class="on"{{ end }}></i>{{ end }}</span>
+</div></div>
+</div>{{ end }}
+<nav class="li-walk-pills" aria-label="{{ .nav_aria }}"><div class="wrap">{{ range $i, $w := .places }}<button type="button" class="li-pill{{ if eq $i 0 }} on{{ end }}" data-i="{{ $i }}"><span class="li-mono">{{ printf "%02d" (add $i 1) }}</span> {{ $w.title }}</button>{{ end }}</div></nav>
 </div></section>
 {{- end }}
 
 {{- with $hp.Params.programmes }}
-<section class="li-paper li-progs li-noon" data-tone="#EEDCBD" aria-label="{{ .aria }}"><div class="wrap">
-<div class="li-head"><p class="li-mono li-label">{{ .label }}</p><h2>{{ .title | $p.RenderString }}</h2></div>
-<div class="li-progrid"><div class="li-tabs" role="tablist" aria-label="{{ .tabs_aria }}">{{ range $i, $g := .items }}<button type="button" class="li-tab" role="tab" aria-selected="{{ eq $i 0 }}" data-i="{{ $i }}"><span class="li-mono">{{ printf "%02d" (add $i 1) }}</span>{{ $g.title }}</button>{{ end }}</div>
-<div class="li-panes">{{ range $i, $g := .items }}<div class="li-pane{{ if eq $i 0 }} on{{ end }}" data-i="{{ $i }}" role="tabpanel"><div class="li-pane-pic">{{ partial "img.html" (dict "src" $g.photo "alt" $g.title "sizes" "(max-width: 900px) 100vw, 60vw") }}</div><div class="li-pane-txt"><h3>{{ $g.title }}</h3><p>{{ $g.text }}</p>{{ with $g.fact }}<p class="li-mono li-pfact">{{ . }}</p>{{ end }}{{ partial "arrow.html" (dict "href" $g.href "text" (T "read_more")) }}</div></div>{{ end }}</div></div>
+<section class="li-paper li-progs" aria-labelledby="progs-h"><div class="wrap">
+<p class="li-mono li-label">{{ .label }}</p><h2 class="li-h2" id="progs-h">{{ .title | $p.RenderString }}</h2>
+<ul class="li-progs-list">{{ range .items }}
+<li><a class="li-prog" href="{{ partial "page-url.html" .href }}"><span class="li-prog-pic">{{ partial "img.html" (dict "src" .photo "alt" "" "sizes" "(max-width: 760px) 96px, 25vw") }}</span><span class="li-prog-txt"><b>{{ .title }}</b><span>{{ .text }}</span>{{ with .fact }}<small class="li-mono">{{ . }}</small>{{ end }}</span></a></li>{{ end }}
+</ul></div></section>
+{{- end }}
+
+{{- with $hp.Params.journey }}
+<section class="li-paper li-journey" aria-labelledby="journey-h"><div class="wrap li-journey-in">
+<div><p class="li-mono li-label">{{ partial "label.html" (dict "text" .label "tib" .tibetan) }}</p><h2 class="li-h2" id="journey-h">{{ .title | $p.RenderString }}</h2>
+<p class="li-jnote">{{ .note }}</p><p class="mt-s">{{ partial "arrow.html" .link }}</p></div>
+<div class="li-inkwrap" data-inkline><span class="li-rail" aria-hidden="true"><span class="li-fill"></span></span>{{- $last := sub (len .years) 1 }}
+<ol class="li-inkline">{{ range $i, $y := .years }}<li>{{ if eq $i $last }}{{ partial "date.html" $y.year }}{{ else }}<b class="li-date">{{ $y.year }}</b>{{ end }}<div><h3>{{ $y.place }}</h3></div></li>{{ end }}</ol></div>
 </div></section>
 {{- end }}
 
 {{- with $hp.Params.place }}
-<section class="li-paper li-place" data-tone="#E4C49F" aria-label="{{ .aria }}"><div class="wrap">
-<div class="li-head"><p class="li-mono li-label">{{ .label }}</p><h2>{{ .title | $p.RenderString }}</h2></div></div>
-<figure class="li-far" data-far style="--fx:{{ .pin.x }};--fy:{{ .pin.y }}">{{ partial "img.html" (dict "src" .photo.src "alt" .photo.alt "pos" .photo.pos "sizes" "100vw") }}
-{{ partial "icons/far-ring.html" }}
-<figcaption class="li-mono li-note">{{ range .note }}<span>{{ . }}</span>{{ end }}</figcaption></figure>
+<section class="li-place" aria-labelledby="place-h"><div class="wrap">
+<p class="li-mono li-label">{{ .label }}</p><h2 class="li-h2" id="place-h">{{ .title | $p.RenderString }}</h2></div>
+<figure class="li-far" data-reveal style="--fx:{{ mul .pin.x 100 }}%;--fy:{{ mul .pin.y 100 }}%">{{ partial "img.html" (dict "src" .photo.src "alt" .photo.alt "pos" (printf "%v%% %v%%" (mul .pin.x 100) (mul .pin.y 100)) "sizes" "100vw") }}
+<span class="li-far-mark" aria-hidden="true"><span class="li-far-tag">{{ index .note 0 }}</span>{{ partial "icons/far-ring.html" }}</span></figure>
 </section>
 {{- end }}
 
 {{- with $hp.Params.night }}
 {{- $pr := hugo.Data.institute.prayer }}
-<section class="li-lamp li-prayer li-night" data-lamp data-still data-lampx=".3" data-lampy=".5" aria-label="{{ T "prayer_aria" }}"><div class="wrap li-nightgrid">
-<figure class="li-lamps">{{ partial "img.html" (dict "src" .photo.src "alt" .photo.alt "pos" .photo.pos "sizes" "(max-width: 900px) 100vw, 40vw") }}<figcaption class="li-mono">{{ .photo.caption | default .photo.alt }}</figcaption></figure>
-<div class="li-nighttxt"><p class="li-mono li-label">{{ partial "label.html" (dict "text" (T "our_prayer") "tib" $pr.label_tibetan "first" "text") }}</p>
+<section class="li-lamp li-prayer li-night" aria-label="{{ T "prayer_aria" }}"><div class="wrap li-nightgrid">
+<figure class="li-lamps">{{ partial "img.html" (dict "src" .photo.src "alt" .photo.alt "pos" .photo.pos "sizes" "(max-width: 900px) 70vw, 340px") }}</figure>
+<div class="li-nighttxt"><p class="li-mono li-label">{{ partial "label.html" (dict "text" (T "our_prayer") "tib" $pr.label_tibetan "first" "tib") }}</p>
 <p class="li-pbo tib">{{ range $pr.tibetan }}<span>{{ . }}</span>{{ end }}</p>
-{{- if ne site.Language.Lang "bo" }}
+{{- if not $bo }}
 <p class="li-pen">{{ range partial "tr.html" $pr.translation }}<span>{{ . }}</span>{{ end }}</p>{{ end }}
 <p class="li-mono li-by">{{ partial "tr.html" $pr.author }}</p></div>
 </div></section>

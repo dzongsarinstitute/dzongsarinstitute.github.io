@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Dzongsar Institute: the "Lamp and ink" design.
+   Dzongsar Institute: the "Robe and knot" design (docs/style-guide.md).
    Hugo bundles this file and everything it imports into one minified stylesheet
    (layouts/_partials/head.html, css.Build). No Sass, no Node: plain CSS.
 
@@ -25,7 +25,8 @@
 @import "components/statements.css";   /* the aim and the prayer */
 @import "components/lists.css";        /* news rows, PDF cards, "to come" notes */
 @import "components/filters.css";      /* filter chips above lists */
-@import "components/carousel.css";     /* Life at Dzongsar */
+@import "components/carousel.css";     /* photo carousels (Academic and Monastic life) */
+@import "components/video.css";        /* Facebook videos */
 @import "components/pdf.css";          /* the PDF reader */
 
 /* Pages: styles used by one page only */

@@ -4,7 +4,7 @@
 {{- with $s.phone }}<p class="mt-s">{{ T "phone" }}: {{ . }}</p>{{ end }}
 {{- with $s.email }}<p>{{ T "email" }}: <a href="mailto:{{ . }}">{{ . }}</a></p>{{ end }}
 {{- with $s.hours }}<p>{{ T "hours" }}: {{ . }}</p>{{ end }}
-<p class="mt-s">{{ partial "arrow.html" (dict "url" $s.mapsURL "text" (T "open_in_maps")) }}</p></div>
+<p class="mt-s">{{ partial "arrow.html" (dict "href" $s.mapsURL "text" (T "open_in_maps")) }}</p></div>
 {{- if not (or $s.phone $s.email) }}
 <div class="mt-m">{{ partial "soon.html" (T "contact_to_come") }}</div>{{ end }}
 </div></section>

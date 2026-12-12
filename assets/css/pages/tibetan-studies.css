@@ -1,4 +1,4 @@
-/* Programme: degrees under the lamp, practical facts, the way it grew */
+/* Programme: degrees on robe maroon, practical facts, the way it grew */
 .li-degrees .li-h2 { color:var(--paper); }
 .li-deglist {
   list-style:none;
@@ -30,10 +30,10 @@
 .li-degree p {
   margin:0;
   font-size:17px;
-  color:rgba(246,240,230,.84);
+  color:rgba(255,255,255,.84);
 }
 .li-degree.new .li-deg-n { color:var(--saffron); }
-.li-practical { padding-block:clamp(48px,6vw,88px) 0; }
+.li-practical { padding-block:var(--gap-section) 0; }
 .li-facts-dl {
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
@@ -50,7 +50,7 @@
 }
 .li-facts-dl dd {
   margin:0;
-  font-family:var(--serif);
+  font-family:var(--read);
   font-size:19px;
   line-height:1.45;
   color:var(--ink);
@@ -87,7 +87,7 @@
   height:10px;
   border-radius:50%;
   background:var(--paper);
-  border:2px solid #BCAA99;
+  border:2px solid var(--leaf-line);
   transition:background var(--li-fast),border-color var(--li-fast);
 }
 .li-inkline li.past::before {
@@ -97,13 +97,13 @@
 .li-inkline .li-date {
   justify-self:start;
   align-self:start;
-  margin-left:-20px;
+  margin-left:2px;
 }
 .li-inkline h3 {
   margin:6px 0 6px;
   font-family:var(--serif);
   font-weight:400;
-  font-size:24px;
+  font-size:var(--fs-h3);
   color:var(--maroon);
 }
 .li-inkline p {

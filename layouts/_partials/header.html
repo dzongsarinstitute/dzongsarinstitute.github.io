@@ -14,7 +14,7 @@
 {{- end }}
 </nav>
 <div class="tools">
-<div class="lang"><button type="button" aria-expanded="false" aria-label="{{ T "language" }}: {{ site.Language.Label }}">{{ partial "icons/globe.html" }}<span>{{ upper site.Language.Lang }}</span></button><ul>{{ partial "lang-items.html" . }}</ul></div>
+<div class="lang"><button type="button" aria-expanded="false" aria-haspopup="true" aria-label="{{ T "language" }}: {{ site.Language.Label }}">{{ partial "icons/globe.html" }}<span{{ if eq site.Language.Lang "bo" }} class="tib"{{ end }}>{{ site.Language.Label }}</span>{{ partial "icons/chevron.html" }}</button><ul>{{ partial "lang-items.html" . }}</ul></div>
 <button class="icon-btn" type="button" id="searchBtn" aria-label="{{ T "search" }}">{{ partial "icons/search.html" }}</button>
 <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false"><span>{{ T "menu" }}</span>{{ partial "icons/menu.html" }}</button>
 </div></div></header>

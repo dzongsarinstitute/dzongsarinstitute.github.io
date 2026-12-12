@@ -7,8 +7,6 @@ skip: ནང་དོན་ལ་ཐད་ཀར་འགྲོ།
 brand_home: རྫོང་སར་བཤད་གྲྭ། གཙོ་ངོས།
 nav_main: དཀར་ཆག་གཙོ་བོ།
 language: སྐད་ཡིག
-lang_available: ཡོད།
-lang_missing: གྲ་སྒྲིག་བྱེད་བཞིན་པ།
 search: འཚོལ་ཞིབ།
 search_label: བཤད་གྲྭའི་ནང་འཚོལ་ཞིབ།
 search_placeholder: དབུ་མ། མཁན་རབས། ལོ་རྒྱུས།…
@@ -34,7 +32,6 @@ home: གཙོ་ངོས།
 breadcrumb: ལམ་སྟོན།
 introduction: ངོ་སྤྲོད།
 chapters: ལེའུ།
-contents: དཀར་ཆག
 chapter: ལེའུ། {{ .n }}
 our_aim: དམིགས་ཡུལ།
 our_prayer: སྨོན་ལམ།
@@ -46,9 +43,6 @@ all_in: "{{ .title }} ཚང་མ།"
 photo_prev: པར་སྔ་མ།
 photo_next: པར་རྗེས་མ།
 slide_n_of: "{{ .total }} ལས་ {{ .n }}"
-subject_texts:
-  one: "གཞུང་ {n}"
-  other: "གཞུང་ {n}"
 
 date_format_day: 2006-01-02
 date_format_month: 2006-01

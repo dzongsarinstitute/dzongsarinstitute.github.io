@@ -1,10 +1,24 @@
-/* Footer */
-.foot { color:var(--on-dark); }
+/* Footer: deep maroon under the fret band; the logo and Tibetan name in lamp gold */
+.foot {
+  position:relative;
+  background:var(--maroon-deep);
+  color:var(--on-dark);
+  padding-top:44px;
+}
+.foot::before {
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  top:20px;
+  height:22px;
+  background:var(--fret) repeat-x center;
+}
 .foot-top {
   display:flex;
   flex-wrap:wrap;
   gap:40px 64px;
-  padding-block:72px 48px;
+  padding-block:44px 44px;
   justify-content:space-between;
   border-bottom:1px solid var(--rule-dark);
 }
@@ -13,67 +27,72 @@
   min-width:0;
   display:flex;
   flex-direction:column;
-  gap:12px;
+  gap:10px;
 }
 .foot-id .logo {
-  width:58px;
-  height:58px;
+  width:56px;
+  height:56px;
+  fill:var(--saffron);
 }
-.foot-id .tib { font-size:19px; }
+.foot-id .tib {
+  font-size:19px;
+  color:var(--saffron);
+}
 .foot-id b {
   font-family:var(--serif);
   font-weight:400;
-  font-size:28px;
-  line-height:1.1;
+  font-size:clamp(22px,2.2vw,28px);
+  line-height:1.2;
 }
 .foot-id p {
   color:var(--on-dark-2);
-  font-size:15px;
+  font-size:15.5px;
 }
 .foot-cols {
   flex:2 1 560px;
   min-width:0;
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-  gap:28px;
+  gap:28px 20px;
 }
 .foot-cols h4 {
-  font-family:var(--sans);
-  font-size:12.5px;
-  letter-spacing:.16em;
+  font:600 12.5px var(--sans);
+  letter-spacing:.1em;
   text-transform:uppercase;
-  font-weight:600;
   color:var(--saffron);
-  margin-bottom:12px;
+  margin-bottom:8px;
 }
 .foot-cols ul {
   list-style:none;
   margin:0;
   padding:0;
-  display:flex;
-  flex-direction:column;
-  gap:9px;
 }
 .foot-cols a {
-  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  min-height:40px;
   color:var(--on-dark);
-  font-size:15px;
+  font-size:16px;
 }
-.foot-cols a:hover { color:var(--coral); }
 .foot-bot {
   display:flex;
   flex-wrap:wrap;
   justify-content:space-between;
   gap:12px;
-  padding-block:22px 30px;
-  font-size:13px;
+  padding-block:20px 32px;
+  font-size:14px;
   color:var(--on-dark-2);
 }
-/* Components */
-.foot { background:var(--charcoal); }
+.foot-legal {   /* the society's registration, on a line of its own above © and the languages */
+  flex-basis:100%;
+  max-width:72ch;
+  margin:0;
+}
+.foot-bot a { color:var(--on-dark); }
+.foot-bot a[aria-current] { color:var(--saffron); }
 .foot a {
   text-decoration:none;
   background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;
-  transition:background-size .4s cubic-bezier(.4,0,.2,1);
+  transition:background-size .4s var(--ease);
 }
 .foot a:hover { background-size:100% 1px; }

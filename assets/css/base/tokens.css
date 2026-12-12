@@ -1,48 +1,70 @@
 /* ==========================================================================
    Design tokens: the only place colours, fonts, timings and the page width are defined.
    Change a value here and it changes everywhere. See docs/style-guide.md for when to use each one.
+   "Robe and knot": the robe's maroon and saffron and a thangka's night blue, on white. Gold is only ever a line,
+   a frame or a word on a dark ground. (Older variable names are kept so every component follows the new values.)
    ========================================================================== */
 :root {
   color-scheme: light;
 
-  /* Colour: maroon and paper, with coral ink and saffron light */
-  --maroon: #4A1F1C;        /* header, headings, dark bands */
-  --li-night: #36160F;      /* the deepest maroon: lamp sections */
-  --charcoal: #28221F;      /* footer */
-  --paper: #F6F0E6;         /* page background */
-  --paper-2: #EEE5D6;       /* alternate band */
-  --leaf: #FBF7EF;          /* raised surface: notes, boxes */
-  --ink: #2B1D1A;           /* body text on paper (contrast 14:1) */
-  --ink-2: #5C4A43;         /* secondary text on paper (7:1) */
-  --coral: #FF663F;         /* the logo's colour: logo, focus ring, one highlight per view */
-  --coral-ink: #AE3F1C;     /* links and labels on paper (5.4:1) */
-  --li-ink: var(--coral);   /* the ink that draws lines, rings and underlines */
-  --saffron: #C9A15A;       /* labels and rules on dark */
-  --saffron-ink: #8A6424;   /* saffron on paper */
-  --on-dark: #F6F0E6;       /* text on maroon */
-  --on-dark-2: #D9C8BC;     /* secondary text on maroon */
+  /* Grounds */
+  --paper: #FFFFFF;         /* page ground */
+  --paper-2: #EFEDE8;       /* stone: second band, notes */
+  --leaf: #F8F6F5;          /* raised boxes and the title card */
+
+  /* Text */
+  --ink: #1F1C1D;           /* body text (16.9:1 on white) */
+  --ink-2: #5B5557;         /* second text (7.3:1 on white, 6.2:1 on stone) */
+
+  /* Robe maroon and its dark */
+  --maroon: #6B1F27;        /* header, headings, buttons, links, the aim (11.3:1 on white) */
+  --maroon-deep: #44151A;   /* footer, hover */
+  --li-night: var(--maroon);/* dark ("lamp") sections */
+  --charcoal: var(--maroon-deep);
+  --indigo: #222C44;        /* night blue: the prayer, captions over photographs */
+
+  /* Saffron and gold */
+  --saffron-line: #B98A35;  /* lines, frames, knots, focus ring; never text (3.1:1) */
+  --saffron-ink: #85601A;   /* small labels and dates on white (5.7:1) */
+  --saffron: #DDB769;       /* lamp gold: words and labels on dark grounds (6–8:1) */
+  --coral: var(--saffron-line);    /* older name: the accent line */
+  --coral-ink: var(--maroon);      /* older name: links on white */
+  --li-ink: var(--saffron-line);   /* the line that draws, circles and underlines */
+
+  /* Text on dark grounds */
+  --on-dark: #FFFFFF;
+  --on-dark-2: #D9CEC4;     /* 7.3:1 on maroon, 8.6:1 on indigo */
 
   /* Rules (thin lines) */
-  --rule: rgba(74, 31, 28, .18);
-  --line: #D9CCBC;
-  --leaf-line: rgba(74, 31, 28, .34);
-  --li-rule: rgba(74, 31, 28, .16);
-  --rule-dark: rgba(246, 240, 230, .18);
-  --li-rule-dark: rgba(246, 240, 230, .09);
+  --rule: #DCD8D0;
+  --line: #DCD8D0;
+  --leaf-line: #D3CEC5;
+  --li-rule: #E6E3DD;
+  --rule-dark: rgba(255, 255, 255, .2);
+  --li-rule-dark: rgba(255, 255, 255, .12);
+  --paper-tex: none;
 
-  /* Paper grain (an SVG noise, very faint) */
-  --paper-tex: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .18  0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  /* Ornaments (static/images): the endless knot, and the square-spiral fret band */
+  --knot: url("../images/knot.svg");
+  --knot-light: url("../images/knot-light.svg");
+  --fret: url("../images/fret.svg");
 
-  /* Type: Newsreader for reading, IBM Plex Sans for the interface, IBM Plex Mono for small labels, Jomolhari for Tibetan.
-     Jomolhari closes every stack, so Tibetan letters anywhere fall through to it while Latin letters keep their font. */
-  --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, "Jomolhari", serif;
-  --sans: "IBM Plex Sans", "Segoe UI", "Helvetica Neue", Arial, "Jomolhari", sans-serif;
-  --li-mono: "IBM Plex Mono", ui-monospace, Menlo, "Jomolhari", monospace;
+  /* Type: Tiro Devanagari Sanskrit for headings (regular only), Gentium Book Plus for reading, Mukta for the
+     interface and small labels, Jomolhari for Tibetan. Jomolhari closes every stack, so Tibetan letters anywhere
+     fall through to it while Latin letters keep their font. */
+  --serif: "Tiro Devanagari Sanskrit", "Iowan Old Style", "Palatino Linotype", Georgia, "Jomolhari", serif;
+  --read: "Gentium Book Plus", "Iowan Old Style", Georgia, "Jomolhari", serif;
+  --sans: "Mukta", "Segoe UI", "Helvetica Neue", Arial, "Jomolhari", sans-serif;
+  --li-mono: var(--sans);   /* small capitals labels: no longer a monospace */
   --tib: "Jomolhari", "Noto Serif Tibetan", "Microsoft Himalaya", "Kailasa", serif;
 
   /* Layout */
   --max: 1240px;            /* widest text column (.wrap) */
-  --li-headh: 72px;         /* header height; the script measures the real one */
+  --li-headh: 66px;         /* header height; the script measures the real one */
+  --gap-section: clamp(56px, 8vw, 104px);  /* space above and below a section */
+  --gap-head: clamp(24px, 3vw, 40px);      /* from a section heading to its content */
+  --fs-h2: clamp(30px, 3.4vw, 46px);       /* section titles */
+  --fs-h3: clamp(21px, 1.9vw, 26px);       /* titles of cards, chapters, items */
 
   /* Motion: one easing, three durations */
   --li-ease: cubic-bezier(.22, 1, .36, 1);

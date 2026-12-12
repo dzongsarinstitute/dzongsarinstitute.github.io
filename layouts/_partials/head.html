@@ -26,7 +26,12 @@
 {{/* Runs before the first paint: marks cross-page transitions, and hides photographs until the ink reveals them
      (undone after 4 s if the main script never arrives, so nothing stays hidden). */}}
 <script>(function(d){["pageswap","pagereveal"].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v){if(t==="pagereveal")d.classList.add("vt-in");v.ready.catch(function(){});v.finished.catch(function(){});v.updateCallbackDone.catch(function(){});}});});if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("li-rv");setTimeout(function(){if(!window.__liReady)d.classList.remove("li-rv");},4000);}})(document.documentElement);</script>
-<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+{{- /* Icons (static/): the version is taken from the files themselves, so a changed icon is fetched again instead of
+       being taken from the browser's cache. */ -}}
+{{- $iv := substr (md5 (print (readFile "static/favicon.ico") (readFile "static/favicon.svg") (readFile "static/apple-touch-icon.png"))) 0 8 }}
+<link rel="icon" href="{{ "favicon.ico" | relURL }}?v={{ $iv }}" sizes="32x32">
+<link rel="icon" href="{{ "favicon.svg" | relURL }}?v={{ $iv }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}?v={{ $iv }}">
 {{- with resources.Get "css/main.css" }}
 {{- $css := . | css.Build (dict "minify" hugo.IsProduction "externals" (slice "*.woff2" "*.svg")) | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">

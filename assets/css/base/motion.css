@@ -21,10 +21,7 @@ body.leaving main {
   animation-duration:.8s;
   animation-timing-function:cubic-bezier(.22,1,.36,1);
 }
-::view-transition-old(root) { animation:li-vt-out .55s cubic-bezier(.22,1,.36,1) both; }
-::view-transition-new(root) { animation:li-vt-in .75s cubic-bezier(.22,1,.36,1) both; }
-@keyframes li-vt-out{to{opacity:.35;transform:scale(.965);filter:brightness(.7)}}
-@keyframes li-vt-in{from{transform:translateY(70px);clip-path:inset(0 0 0 0 round 28px 28px 0 0);opacity:.6}to{transform:none;clip-path:inset(0 0 0 0 round 0);opacity:1}}
+/* The page itself only fades (the default cross-fade above); the photograph carried over keeps its own move. */
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root),
   ::view-transition-new(root),

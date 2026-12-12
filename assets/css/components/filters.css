@@ -25,9 +25,13 @@
   font:500 14px var(--sans);
   color:var(--ink);
   background:transparent;
-  border:1px solid rgba(74,31,28,.28);
-  border-radius:999px;
-  padding:7px 15px;
+  border:1px solid rgba(107,31,39,.28);
+  border-radius:3px;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  min-height:44px;
+  padding:0 15px;
   cursor:pointer;
   transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease);
 }
@@ -42,7 +46,7 @@
   border-color:var(--maroon);
   color:var(--paper);
 }
-.fchip[aria-pressed="true"] small { color:rgba(246,240,230,.7); }
+.fchip[aria-pressed="true"] small { color:rgba(255,255,255,.7); }
 .fchip:focus-visible {
   outline:2px solid var(--coral);
   outline-offset:2px;

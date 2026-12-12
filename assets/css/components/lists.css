@@ -11,7 +11,7 @@
 .post-meta time { color:var(--ink-2); }
 .soon {
   border:1px dashed var(--line);
-  border-radius:4px;
+  border-radius:3px;
   padding:36px 24px;
   display:grid;
   justify-items:center;
@@ -34,9 +34,11 @@
   background:var(--leaf);
   padding:24px 26px;
   text-decoration:none;
-  box-shadow:0 18px 40px -26px rgba(64,31,29,.4);
-  border-left:3px solid var(--coral);
+  border:1px solid var(--rule);
+  border-top:2px solid var(--saffron-line);
+  transition:box-shadow .25s var(--ease);
 }
+.pdfcard:hover { box-shadow:0 10px 24px rgba(31,28,29,.08); }
 .pdf-ic {
   width:56px;
   height:56px;
@@ -45,8 +47,8 @@
 .pdfcard h3 {
   font-family:var(--serif);
   font-weight:400;
-  font-size:26px;
-  line-height:1.15;
+  font-size:var(--fs-h3);
+  line-height:1.2;
   margin:6px 0 4px;
 }
 .pdfcard .who {
@@ -93,8 +95,8 @@
   margin:0 0 8px;
   font-family:var(--serif);
   font-weight:400;
-  font-size:clamp(24px,2.2vw,32px);
-  line-height:1.15;
+  font-size:clamp(22px,2.2vw,30px);
+  line-height:1.2;
   color:var(--maroon);
   transition:color var(--li-fast);
 }
@@ -113,7 +115,7 @@
 .li-post-img {
   overflow:hidden;
   aspect-ratio:3/2;
-  background:#D9D0C3;
+  background:var(--paper-2);
 }
 .li-post-img img {
   width:100%;

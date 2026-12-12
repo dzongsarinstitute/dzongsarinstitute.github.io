@@ -1,0 +1,9 @@
+{{- /* Videos from the Institute's Facebook page, shown upright (reels). Facebook only plays a video here if its owner
+       allows embedding. label, tibetan, title, lead, items: [{facebook (the video's address), title}], link: {href, text} */ -}}
+<section class="li-paper li-videos {{ .cls }}"><div class="wrap">
+{{ partial "sechead.html" (dict "label" .b.label "tibetan" .b.tibetan "title" .b.title "lead" .b.lead "page" .page) }}
+<ul class="li-vids">{{ range .b.items }}
+<li class="li-vid"><iframe src="https://www.facebook.com/plugins/video.php?href={{ .facebook }}&amp;show_text=false&amp;width=320&amp;height=568&amp;t=0" title="{{ .title }}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></li>{{ end }}
+</ul>
+{{- with .b.link }}<p class="mt-m">{{ partial "arrow.html" . }}</p>{{ end }}
+</div></section>

@@ -4,22 +4,12 @@
   "searchIndex" ("index.json" | relLangURL)
   "filterAll" (T "filter_count_all")
   "filterSome" (T "filter_count_some")
-  "texts1" (T "subject_texts" 1)
-  "textsN" (T "subject_texts" 2)
   "pdfPage" (T "pdf_page")
   "pdfLoading" (T "pdf_loading")
   "pdfNoViewer" (T "pdf_no_viewer")
   "pdfFail" (T "pdf_fail")
   "pdfPageFail" (T "pdf_page_fail")
   | jsonify | safeJS }}</script>
-{{- if .IsHome }}
-{{- /* The homepage's scroll scenes use GSAP + ScrollTrigger (animation) and Lenis (smooth scrolling). */ -}}
-{{- range slice "gsap.min.js" "ScrollTrigger.min.js" "lenis.min.js" }}
-{{- with resources.Get (printf "js/vendor/%s" .) | fingerprint }}
-<script src="{{ .RelPermalink }}"></script>
-{{- end }}
-{{- end }}
-{{- end }}
 {{- with .Params.pdf }}
 {{- with resources.Get "js/vendor/pdf.min.js" | fingerprint }}
 <script src="{{ .RelPermalink }}" data-worker="{{ (resources.Get "js/vendor/pdf.worker.min.js" | fingerprint).RelPermalink }}" id="pdfjs"></script>
