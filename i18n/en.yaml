@@ -43,7 +43,7 @@ introduction: Introduction
 chapters: Chapters
 chapter: Chapter {{ .n }}
 our_aim: Our aim
-our_prayer: Our prayer
+our_prayer: Our aspiration
 prayer_aria: The Institute’s prayer
 at_a_glance: At a glance
 read_more: Read more

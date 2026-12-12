@@ -51,7 +51,7 @@ blocks:
       - {src: kathina-incense.jpg, caption: A senior monk leads the procession through incense smoke}
       - {src: kathina-path.jpg, caption: A long line of monks in procession along a path between the trees}
       - {src: kathina-lawn.jpg, caption: "Monks seated on the lawn, with alms bowls and a staff on the table before them"}
-      - {src: kathina-altar.jpg, caption: Alms bowls, monks’ staffs and white scarves on an outdoor altar}
-      - {src: kathina-cloth.jpg, caption: A monk carries folded cloth along the rows of seated monks}
-      - {src: kathina-offerings.jpg, caption: Two monks at a table laid with offerings}
+      - {src: kathina-altar.jpg, caption: "Alms bowls, monks’ staffs and white scarves on an outdoor altar"}
+      - {src: kathina-cloth.jpg, caption: A monk carries dana offerings along the rows of seated monks}
+      - {src: kathina-offerings.jpg, caption: Two monks at a table laid with dana offerings}
 ---

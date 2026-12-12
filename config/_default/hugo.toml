@@ -5,6 +5,7 @@ defaultContentLanguage = "en"
 defaultContentLanguageInSubdir = true   # every language has its own folder: /en/, /bo/, /zh/
 disableKinds = ["taxonomy", "term", "rss"]
 enableRobotsTXT = true
+enableGitInfo = true   # each page's last-modified date (sitemap <lastmod>) comes from its last commit
 timeZone = "Asia/Kolkata"
 
 [module.hugoVersion]
